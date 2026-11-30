@@ -11,7 +11,7 @@ Personal website for Tim Borovkov — entrepreneur & software engineer.
 
 ## Development
 
-Install [Bun](https://bun.sh) 1.4.4 and Node.js (version in `.nvmrc`). Bun manages dependencies and runs scripts; Next.js uses Node.js.
+Install [Bun](https://bun.sh) 1.4.5 and Node.js (version in `.nvmrc`). Bun manages dependencies and runs scripts; Next.js uses Node.js.
 
 ```bash
 bun install
