@@ -61,6 +61,16 @@ export const CURRENT_PROJECTS: Project[] = [
     description:
       "Reusable workflows for coding agents - covering delivery, testing, documentation, code review, project setup, and safe upstream synchronization across Codex, Claude Code, Cursor, OpenCode, and Hermes.",
   },
+  {
+    name: "AI Plan Index",
+    url: "https://plans.timb.dev/",
+    status: "live",
+    category: "Side project",
+    openSource: true,
+    githubUrl: "https://github.com/timborovkov/ai-plan-index",
+    description:
+      "I built this to pick a coding subscription. It compares monthly prices, model benchmarks, and how many coding turns each plan is likely to cover.",
+  },
 ];
 
 export const EARLIER_PROJECTS: Project[] = [
