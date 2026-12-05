@@ -60,7 +60,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
       </div>
 
       <div className="relative flex flex-col items-start sm:pt-8">
-        <p className="max-w-xl leading-relaxed text-muted">{project.description}</p>
+        <p className="max-w-xl font-medium leading-relaxed text-foreground">
+          {project.contribution}
+        </p>
+        <p className="mt-3 max-w-xl leading-relaxed text-muted">{project.description}</p>
         <div className="relative z-20 mt-5 flex flex-wrap items-center gap-4 text-sm">
           {project.openSource && project.githubUrl && (
             <a

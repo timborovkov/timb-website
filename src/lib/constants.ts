@@ -24,6 +24,7 @@ export interface Project {
   displayName?: string;
   url: string;
   status: ProjectStatus;
+  contribution: string;
   description: string;
   category: string;
   featured?: boolean;
@@ -40,16 +41,20 @@ export const CURRENT_PROJECTS: Project[] = [
     featured: true,
     openSource: true,
     githubUrl: "https://github.com/timborovkov/the-timeline-ai",
+    contribution:
+      "I’m building The Timeline to help teams keep track of decisions and commitments.",
     description:
-      "A shared work record that brings together chats, meetings, and documents. Teams can find decisions and commitments, track them alongside projects and tasks, and check the original sources.",
+      "It brings chats, meetings, and documents into a shared work record, with links back to the original sources.",
   },
   {
     name: "Tecci",
     url: "https://www.tecci.fi/",
     status: "ongoing",
     category: "Agency",
+    contribution:
+      "I lead engineering at Tecci, which I’ve been running with my partners since 2019.",
     description:
-      "Helsinki-area software agency building enterprise web apps, commerce platforms, and integrations for clients like Puumerkki, Faba, and Cushman & Wakefield. With the company since 2019; I lead engineering.",
+      "Our work spans enterprise web apps, commerce platforms, and integrations for clients including Puumerkki, Faba, and Cushman & Wakefield.",
   },
   {
     name: "Tim's Agent Skills",
@@ -58,8 +63,10 @@ export const CURRENT_PROJECTS: Project[] = [
     category: "Agent Skills",
     openSource: true,
     githubUrl: "https://github.com/timborovkov/tims-agent-skills",
+    contribution:
+      "I write reusable workflows for coding agents, from code review and testing to release documentation.",
     description:
-      "Reusable workflows for coding agents - covering delivery, testing, documentation, code review, project setup, and safe upstream synchronization across Codex, Claude Code, Cursor, OpenCode, and Hermes.",
+      "The collection turns my development practices into instructions that work across Codex, Claude Code, Cursor, and other agents.",
   },
   {
     name: "AI Plan Index",
@@ -68,8 +75,9 @@ export const CURRENT_PROJECTS: Project[] = [
     category: "Side project",
     openSource: true,
     githubUrl: "https://github.com/timborovkov/ai-plan-index",
+    contribution: "I built AI Plan Index to help pick a coding subscription.",
     description:
-      "I built this to pick a coding subscription. It compares monthly prices, model benchmarks, and how many coding turns each plan is likely to cover.",
+      "It brings plan prices, model benchmarks, and estimated usage into one comparison, so the monthly fee can be weighed against the work it covers.",
   },
 ];
 
@@ -79,8 +87,9 @@ export const EARLIER_PROJECTS: Project[] = [
     url: "https://upcharge.eu",
     status: "former-role",
     category: "Sharing Economy",
+    contribution: "I co-founded UpCharge and served as its founding CEO.",
     description:
-      "A power bank sharing network in Finland and Spain. I co-founded UpCharge and served as its founding CEO.",
+      "A power bank sharing network in Finland and Spain. I’ve since moved on to building in AI.",
   },
   {
     name: "IRMIN",
@@ -90,8 +99,9 @@ export const EARLIER_PROJECTS: Project[] = [
     category: "Data Infrastructure",
     openSource: true,
     githubUrl: "https://github.com/timborovkov/irmin",
+    contribution: "I built IRMIN to give AI agents access to versioned data.",
     description:
-      "The trusted data layer for your AI agents. Ingest from any source, version every change, and serve relevant, versioned context to your agents in minutes, not months.",
+      "It ingests data from different sources, tracks changes, and serves relevant context to agents. The project is archived; the code is open source.",
   },
   {
     name: "Vernix",
@@ -100,8 +110,9 @@ export const EARLIER_PROJECTS: Project[] = [
     category: "AI SaaS",
     openSource: true,
     githubUrl: "https://github.com/timborovkov/Vernix",
+    contribution: "I built Vernix, an AI meeting assistant with integrations for 25+ tools.",
     description:
-      "AI meeting assistant that joined video calls on Zoom, Meet, Teams, and Webex. Automatic transcripts, summaries, and action items, connected to 25+ tools. No longer live. The code is on GitHub.",
+      "It joined calls on Zoom, Meet, Teams, and Webex to produce transcripts, summaries, and action items. No longer live; the code is on GitHub.",
   },
   {
     name: "RaccoonNest",
@@ -111,138 +122,15 @@ export const EARLIER_PROJECTS: Project[] = [
     category: "Homelab",
     openSource: true,
     githubUrl: "https://github.com/timborovkov/raccoon-nest",
+    contribution: "I built and documented a home cloud that can be recovered from a USB drive.",
     description:
-      "A multi-purpose home cloud - two always-on boxes running Immich, Syncthing, Forgejo, Cal.com, local LLMs (Ollama, ComfyUI, Whisper), and more. Fully bootstrap-from-USB recoverable. Plan, configs, and runbooks all open source.",
-  },
-];
-
-export interface Skill {
-  name: string;
-  level: 1 | 2 | 3 | 4 | 5;
-  description: string;
-  tags: string[];
-}
-
-export const CORE_COMPETENCY: Skill = {
-  name: "Zero to Users",
-  level: 4,
-  description:
-    "Turning ideas into reality with users, fast. UpCharge, dozens of Tecci agency projects, my own products and projects, and 20+ hackathons (won some, lost some, placed top in others) - all built by picking the right stack, skipping the wrong complexity, and iterating until something real existed. Shipping matters more than polishing.",
-  tags: ["agentic development", "prototyping", "rapid iteration", "MVP delivery", "scope-cutting"],
-};
-
-export const SKILLS: Skill[] = [
-  {
-    name: "Software Architecture",
-    level: 4,
-    description:
-      "Designing systems from scratch - data models, service boundaries, and deployment topology for products that actually need to scale.",
-    tags: [
-      "API design",
-      "data modeling",
-      "service boundaries",
-      "event-driven",
-      "scaling",
-      "performance",
-      "concurrency",
-      "reliability",
-    ],
-  },
-  {
-    name: "Web Application Development",
-    level: 4,
-    description:
-      "Full-stack web apps end-to-end - from database to pixel, shipped to production. Cross-platform mobile via React Native when a product needs it.",
-    tags: [
-      "TypeScript",
-      "Next.js",
-      "React",
-      "React Native",
-      "TanStack Query",
-      "Go",
-      "Postgres",
-      "Tailwind",
-    ],
-  },
-  {
-    name: "Product Development",
-    level: 4,
-    description:
-      "Scoping, prioritizing, and taking features from a rough idea to something real people use. Opinions on what to cut, what to ship, what to polish.",
-    tags: ["roadmapping", "sprint planning", "UX & feature planning", "user research"],
-  },
-  {
-    name: "E-commerce & Enterprise Integrations",
-    level: 4,
-    description:
-      "B2B portals, commerce, and integrations into the systems enterprises actually run on. Tecci work for clients across manufacturing, agri-coops, real estate, and services.",
-    tags: ["SSO", "enterprise integrations", "checkout & payments", "product search", "SEO"],
-  },
-  {
-    name: "AI Systems",
-    level: 3,
-    description:
-      "Two years deep into agents, retrieval, and fine-tuning. The LLM layer that increasingly sits on top of everything else.",
-    tags: [
-      "LangChain",
-      "LangGraph",
-      "MCP",
-      "agents",
-      "RAG",
-      "fine-tuning",
-      "Qdrant",
-      "HuggingFace",
-      "TensorFlow",
-    ],
-  },
-  {
-    name: "Data Engineering",
-    level: 3,
-    description:
-      "Pipelines, warehouses, and ETL - moving data between systems, validating it, and making sure it's clean when it lands.",
-    tags: ["Kafka", "Python", "data warehouses", "data lakes", "ETL", "event streams"],
-  },
-  {
-    name: "Entrepreneurship",
-    level: 3,
-    description:
-      "Co-founded UpCharge (served as founding CEO) and still running Tecci with my partners. Still sharpening this - learning the craft of getting products to market, finding their growth loops, and running real companies. Reps over credentials.",
-    tags: ["startups", "go-to-market", "growth hacking", "fundraising", "operations"],
-  },
-  {
-    name: "Engineering & Project Leadership",
-    level: 2,
-    description:
-      "Product- and result-driven. I take a vision or goal and turn it into something shipped - bouncing between clients, partners, engineers, and my own code to make it all work.",
-    tags: ["vision to delivery", "product-driven", "cross-functional", "stakeholder bridging"],
-  },
-  {
-    name: "DevOps & Infrastructure",
-    level: 2,
-    description:
-      "Self-hosted and cloud. Containers, orchestration, CI/CD, monitoring, backups, and the full production-readiness stack - enough to ship and keep things running.",
-    tags: [
-      "Docker",
-      "Kubernetes",
-      "AWS",
-      "VPS management",
-      "CI/CD",
-      "observability",
-      "caching",
-      "load balancing",
-      "serverless",
-    ],
+      "Two machines host photo storage, file sync, Git, scheduling, and local AI tools. The configurations and recovery runbooks are open source.",
   },
 ];
 
 export const MISSION = {
-  lead: "My personal mission is to help fully automate as many jobs as I can, so humans are",
-  emphasis: "free to pursue their true passions.",
-  body: [
-    "Most people in the workforce today are unmotivated - there for the paycheck, not the work. The result is not just low productivity, but in my view a net-negative effect on value produced, as unmotivated individuals drag on their more efficient and driven colleagues.",
-    "It's absurd that we still have \"generic office jobs\" whose daily work mostly consists of summarizing things, answering emails, sitting in meetings for the sake of meetings, or copy-pasting between systems. Humans aren't needed for this. We have the tech - let's fix it.",
-    "Freed from these jobs, people could pour themselves into what actually matters to them: areas where they'd work day and night to make a real impact - in music, art, technology, games, business, or wherever else their spark lies.",
-  ],
+  heading: "More freedom over how we spend our lives.",
+  body: "I want to automate as much work as possible so people can pursue what matters to them. That’s what draws me to AI, and what I want the products I build to contribute to.",
 };
 
 export const INTERESTS = [

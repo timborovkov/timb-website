@@ -12,8 +12,8 @@ export function Projects() {
       <div className="mb-14 grid gap-5 md:grid-cols-[1fr_2fr] md:gap-16">
         <h2 className="section-title">Selected work</h2>
         <p className="max-w-xl self-end text-lg leading-relaxed text-muted">
-          Products, companies, and open-source systems I&apos;ve helped move from an idea to
-          something real.
+          I build my own products and lead engineering for clients. Here&apos;s what I&apos;ve
+          worked on and what I did.
         </p>
       </div>
       <div>
