@@ -110,9 +110,9 @@ export default function WorkdeltaPage() {
         </h1>
 
         <p className="mt-5 text-[1.05rem] leading-relaxed text-[#F6F5F0]/80 text-pretty">
-          Workdelta is an AI automation service for SMEs with 10–50 staff. I&apos;m researching
-          which repetitive tasks cost teams time or lose them revenue, before deciding what to
-          automate.
+          I&apos;m exploring an AI automation service for businesses with 10–50 staff. I&apos;m
+          researching which repetitive tasks cost teams time or lose them revenue, before deciding
+          what to automate.
         </p>
 
         <section className="mt-10" aria-labelledby="examples-heading">
@@ -215,7 +215,7 @@ export default function WorkdeltaPage() {
               Tecci
             </a>
             {
-              ", a software agency working with large enterprises on their software needs. Workdelta is my exploration of how that experience can help SMEs."
+              ", a software agency building software for large businesses. Workdelta is my exploration of how that experience can help SMEs."
             }
           </p>
           <nav aria-label="Portfolio" className="mt-4 flex flex-wrap gap-x-4 gap-y-1">

@@ -1,19 +1,18 @@
 export const SITE = {
   name: "Tim Borovkov",
   tagline:
-    "Software engineer by craft, classical liberal and European federalist 🇪🇺 by conviction. Shipping code since I was 12 - building products and companies that solve real problems ever since.",
+    "Classical liberal and European federalist 🇪🇺. I started coding at 12 and have been building software ever since.",
   domains: ["timb.dev"],
 } as const;
 
 export const EMAIL = "me@timb.dev";
+export const CAL_URL = "https://cal.com/timbo";
 
 export const SOCIAL_LINKS = [
-  { label: "Email", href: `mailto:${EMAIL}`, icon: "mail" },
   { label: "X", href: "https://x.com/timborovkov", icon: "x" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/timborovkov", icon: "linkedin" },
   { label: "Instagram", href: "https://www.instagram.com/theborovkov", icon: "instagram" },
   { label: "GitHub", href: "https://github.com/timborovkov", icon: "github" },
-  { label: "Schedule a call", href: "https://cal.com/timbo", icon: "calendar" },
 ] as const;
 
 export type ProjectStatus =
@@ -75,9 +74,9 @@ export const CURRENT_PROJECTS: Project[] = [
     category: "Side project",
     openSource: true,
     githubUrl: "https://github.com/timborovkov/ai-plan-index",
-    contribution: "I built AI Plan Index to help pick a coding subscription.",
+    contribution: "I built AI Plan Index to help me choose a coding subscription.",
     description:
-      "It brings plan prices, model benchmarks, and estimated usage into one comparison, so the monthly fee can be weighed against the work it covers.",
+      "It compares plan prices, model benchmarks, and estimated usage so you can see what each subscription costs and how much usage it includes.",
   },
 ];
 
@@ -134,32 +133,16 @@ export const MISSION = {
 };
 
 export const INTERESTS = [
-  "Tech",
   "Startups",
-  "LLMs",
   "AI agents",
-  "Dev tools",
-  "System architecture",
-  "Workflow automation",
-  "Data engineering",
-  "Big data",
   "Open source",
   "Hackathons",
   "Homelabbing",
-  "Politics",
-  "Europe 🇪🇺",
-  "Classical liberalism",
-  "European federalism",
-  "Economics",
-  "Finance",
-  "VC",
-  "Personal freedom",
+  "European politics",
+  "Economics and finance",
   "Parliamentary procedure",
-  "Debates",
   "History",
-  "Futurism",
   "City planning",
-  "Public infrastructure",
   "Cycling",
   "Grand strategy games",
   "Craft beer",
@@ -168,13 +151,16 @@ export const INTERESTS = [
 ] as const;
 
 export const BIO_LEAD =
-  "I'm Tim Borovkov, a founder and software engineer drawn to the hard problems at the intersection of tech, politics, and Europe's future. Born in Tallinn, raised in Helsinki. I've been shipping code since I was 12.";
+  "Born in Tallinn, raised in Helsinki. Helsinki is home. Tallinn is where I go to focus.";
+
+export const TECHNICAL_BACKGROUND =
+  "I work across application code, data, and infrastructure, mostly in TypeScript and Go. My work at Tecci includes enterprise web apps, commerce, and integrations with existing business systems. Outside that, I spend a lot of time on AI, data pipelines, and self-hosted infrastructure.";
 
 export const BIO_SECTIONS: { heading: string; paragraphs: string[] }[] = [
   {
     heading: "Craft",
     paragraphs: [
-      "I'm self-taught, and I've built most of what I know from the ground up. I work end-to-end, from the architecture to the product people use, and I lead engineering when the work calls for a team.",
+      "I'm self-taught and have learned most of what I know by building things. I work end to end, from the architecture to the product people use, and I lead engineering when the work calls for a team.",
     ],
   },
   {
@@ -187,14 +173,14 @@ export const BIO_SECTIONS: { heading: string; paragraphs: string[] }[] = [
   {
     heading: "Life",
     paragraphs: [
-      "Side projects take the rest, mostly in AI and data. The past few years have been about getting sharper as an engineer, an architect, and a founder.",
-      "I spend much of the year working remotely while traveling. Helsinki is home. Tallinn is where I go to focus.",
+      "Most of my spare time goes into side projects, especially AI and data. The past few years have been about getting sharper as an engineer, an architect, and a founder.",
+      "I spend much of the year working remotely while travelling.",
     ],
   },
   {
     heading: "Beliefs",
     paragraphs: [
-      "When I'm not coding, you'll find me in political discussions. I'm a classical liberal and a European federalist 🇪🇺 - I advocate for free-market liberalism, open societies, and a more united, sovereign Europe. Tech is one of our most underused levers: the fastest way to build the scale and productivity Europe needs to stand on its own.",
+      "When I'm not coding, you'll find me in political discussions. I'm a classical liberal and a European federalist 🇪🇺. I advocate for free-market liberalism, open societies, and a more united, sovereign Europe. Tech is one of our most underused levers: the fastest way to build the scale and productivity Europe needs to stand on its own.",
     ],
   },
 ];

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { EMAIL } from "@/lib/constants";
+import { CAL_URL, EMAIL } from "@/lib/constants";
 import {
   DESCRIPTION,
   OG_IMAGE_ALT,
@@ -215,13 +215,15 @@ export default function LineguardPage() {
             </a>{" "}
             or on a{" "}
             <a
-              href={`tel:${PHONE_TEL}`}
+              href={CAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-medium text-[#0B1F33] underline decoration-[#12B76A] decoration-2 underline-offset-4 transition-colors hover:text-[#12B76A]"
             >
               20-minute call
             </a>
-            . If it&apos;s interesting, I&apos;d come back later with an early version for your
-            feedback.
+            . If there&apos;s a useful problem to solve, I&apos;d come back later with an early
+            version for your feedback.
           </p>
           <p className="mt-5 text-lg leading-relaxed text-[#0B1F33]">
             Who I&apos;d like to hear from: owners, controllers and AP or settlement staff at US

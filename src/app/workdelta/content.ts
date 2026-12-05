@@ -10,10 +10,10 @@ export const OG_IMAGE_ALT =
 
 export const TITLE = "workdelta — AI automation for SMEs with 10–50 staff";
 export const DESCRIPTION =
-  "Workdelta is an AI automation service for SMEs with 10–50 staff. I'm researching which repetitive tasks cost teams time or lose them revenue, before deciding what to automate.";
+  "I'm exploring an AI automation service for businesses with 10–50 staff. I'm researching which repetitive tasks cost teams time or lose them revenue, before deciding what to automate.";
 
 export const RESEARCH_EMAIL = "tim@timb.dev";
-export const CAL_URL = "https://cal.com/timbo";
+export { CAL_URL } from "@/lib/constants";
 export const PHONE_TEL = "+447448094797";
 
 export const jsonLd = {

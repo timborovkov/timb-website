@@ -39,7 +39,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={onGithub ? `${displayName} on GitHub` : `Visit ${displayName}`}
+          aria-hidden="true"
+          tabIndex={-1}
           className="absolute inset-0 z-10"
         />
       )}
@@ -84,12 +85,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </span>
           )}
           {isClickable && (
-            <div className="flex items-center gap-2 text-accent transition-transform group-hover:translate-x-1">
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={onGithub ? `${displayName} on GitHub` : `Visit ${displayName}`}
+              className="flex min-h-11 items-center gap-2 text-accent transition-transform group-hover:translate-x-1"
+            >
               <span>{actionLabel}</span>
               <svg viewBox="0 0 16 16" fill="currentColor" className="size-4" aria-hidden>
                 <path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z" />
               </svg>
-            </div>
+            </a>
           )}
         </div>
       </div>

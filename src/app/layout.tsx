@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | Tim Borovkov",
   },
   description:
-    "Tim Borovkov - software engineer and European federalist 🇪🇺. 10+ years shipping products and companies; running Tecci since 2019, founded UpCharge, now building in AI and data.",
+    "Tim Borovkov - software engineer and European federalist 🇪🇺. Over a decade of building software; co-running Tecci since 2019, co-founder of UpCharge, now building in AI and data.",
   applicationName: "Tim Borovkov",
   authors: [{ name: "Tim Borovkov", url: SITE_URL }],
   creator: "Tim Borovkov",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     siteName: "Tim Borovkov",
     title: "Tim Borovkov - Founder & Software Engineer",
     description:
-      "Software engineer by craft, European federalist by conviction. Shipping code since I was 12 - products and companies ever since. Running Tecci, founded UpCharge, now building in AI and data.",
+      "Software engineer and European federalist. Over a decade of building software; co-running Tecci, co-founder of UpCharge, now building in AI and data.",
     locale: "en_US",
     firstName: "Tim",
     lastName: "Borovkov",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     creator: "@timborovkov",
     title: "Tim Borovkov - Founder & Software Engineer",
     description:
-      "Software engineer by craft, European federalist by conviction. Shipping code since I was 12 - products and companies ever since. Running Tecci, founded UpCharge, now building in AI and data.",
+      "Software engineer and European federalist. Over a decade of building software; co-running Tecci, co-founder of UpCharge, now building in AI and data.",
   },
   icons: {
     icon: [
@@ -93,10 +93,7 @@ const personJsonLd = {
   image: `${SITE_URL}/fella.png`,
   email: `mailto:${EMAIL}`,
   jobTitle: "Founder & Software Engineer",
-  worksFor: [
-    { "@type": "Organization", name: "Tecci", url: "https://www.tecci.fi/" },
-    { "@type": "Organization", name: "IRMIN", url: "https://irmin.co" },
-  ],
+  worksFor: [{ "@type": "Organization", name: "Tecci", url: "https://www.tecci.fi/" }],
   sameAs: [
     "https://x.com/timborovkov",
     "https://www.linkedin.com/in/timborovkov",

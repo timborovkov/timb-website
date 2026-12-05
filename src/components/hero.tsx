@@ -4,7 +4,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="mx-auto flex min-h-[92svh] max-w-6xl items-end px-6 pb-16 pt-32 sm:pb-24"
+      className="mx-auto flex max-w-6xl items-end px-6 pb-16 pt-32 sm:min-h-[92svh] sm:pb-24"
     >
       <div className="w-full">
         <p className="mb-6 flex items-center gap-3 text-sm font-medium text-accent">

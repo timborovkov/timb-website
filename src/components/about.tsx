@@ -1,6 +1,6 @@
 "use client";
 
-import { BIO_LEAD, BIO_SECTIONS, INTERESTS } from "@/lib/constants";
+import { BIO_LEAD, BIO_SECTIONS, INTERESTS, TECHNICAL_BACKGROUND } from "@/lib/constants";
 import { SectionWrapper } from "./section-wrapper";
 
 export function About() {
@@ -14,6 +14,7 @@ export function About() {
         <p className="max-w-3xl font-display text-2xl font-medium leading-snug tracking-[-0.02em] text-foreground sm:text-3xl">
           {BIO_LEAD}
         </p>
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted">{TECHNICAL_BACKGROUND}</p>
 
         <details className="group mt-8">
           <summary className="text-link inline-flex cursor-pointer list-none items-center gap-1.5 py-2 text-sm font-medium text-foreground transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
@@ -49,9 +50,9 @@ export function About() {
           <h3 className="font-display text-sm font-semibold uppercase tracking-widest text-muted">
             Interests
           </h3>
-          <ul className="mt-4 flex flex-wrap gap-2">
+          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
             {INTERESTS.map((interest) => (
-              <li key={interest} className="border-b border-border px-1 py-1 text-sm text-muted">
+              <li key={interest} className="text-sm text-muted">
                 {interest}
               </li>
             ))}
