@@ -1,4 +1,5 @@
-export const SITE_URL = "https://timb.dev";
+import { PERSON_ID, SITE_URL, WEBSITE_ID } from "@/lib/site";
+export { SITE_URL };
 export const PAGE_PATH = "/workdelta";
 export const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 export const OG_IMAGE_URL = `${PAGE_URL}/opengraph-image`;
@@ -10,7 +11,7 @@ export const OG_IMAGE_ALT =
 
 export const TITLE = "workdelta — AI automation for SMEs with 10–50 staff";
 export const DESCRIPTION =
-  "I'm exploring an AI automation service for businesses with 10–50 staff. I'm researching which repetitive tasks cost teams time or lose them revenue, before deciding what to automate.";
+  "Workdelta is Tim Borovkov’s research into AI automation for businesses with 10–50 staff. Share a repetitive workflow in a 20-minute research conversation.";
 
 export const RESEARCH_EMAIL = "tim@timb.dev";
 export { CAL_URL } from "@/lib/constants";
@@ -18,27 +19,18 @@ export const PHONE_TEL = "+447448094797";
 
 export const jsonLd = {
   "@context": "https://schema.org",
-  "@type": ["ProfessionalService", "Organization"],
-  "@id": `${PAGE_URL}#org`,
-  name: "workdelta",
+  "@type": "WebPage",
+  "@id": `${PAGE_URL}#webpage`,
+  name: TITLE,
   url: PAGE_URL,
-  email: RESEARCH_EMAIL,
-  telephone: PHONE_TEL,
   description: DESCRIPTION,
-  image: OG_IMAGE_URL,
-  areaServed: [
-    { "@type": "Place", name: "Europe" },
-    { "@type": "Country", name: "United Kingdom" },
-    { "@type": "Place", name: "Nordics" },
-  ],
-  serviceType: ["AI automation", "back-office automation"],
-  founder: {
-    "@type": "Person",
-    name: "Tim Borovkov",
-    url: SITE_URL,
-    email: RESEARCH_EMAIL,
-    telephone: PHONE_TEL,
-    jobTitle: "Engineering lead",
+  inLanguage: "en-GB",
+  isPartOf: { "@id": WEBSITE_ID },
+  author: { "@id": PERSON_ID },
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    url: OG_IMAGE_URL,
+    width: OG_IMAGE_WIDTH,
+    height: OG_IMAGE_HEIGHT,
   },
-  sameAs: [SITE_URL],
 } as const;

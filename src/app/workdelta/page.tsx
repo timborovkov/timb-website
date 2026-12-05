@@ -62,6 +62,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: PAGE_URL,
+    types: {},
   },
 };
 

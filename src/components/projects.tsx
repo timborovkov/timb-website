@@ -1,6 +1,6 @@
-"use client";
-
+import Link from "next/link";
 import { CURRENT_PROJECTS, EARLIER_PROJECTS } from "@/lib/constants";
+import { RESEARCH_PROJECTS } from "@/lib/research";
 import { SectionWrapper } from "./section-wrapper";
 import { ProjectCard } from "./project-card";
 
@@ -20,6 +20,23 @@ export function Projects() {
         {CURRENT_PROJECTS.map((project) => (
           <ProjectCard key={project.name} project={project} />
         ))}
+      </div>
+
+      <div className="mt-14 border-t border-border pt-8">
+        <h3 className="font-display text-2xl font-semibold tracking-tight">Research</h3>
+        <ul className="mt-5 grid gap-5 sm:grid-cols-2 sm:gap-10">
+          {RESEARCH_PROJECTS.map((project) => (
+            <li key={project.path}>
+              <Link
+                href={project.path}
+                className="text-accent underline underline-offset-4 hover:text-foreground"
+              >
+                {project.name}
+              </Link>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <details className="group mt-14 border-t border-border pt-8">

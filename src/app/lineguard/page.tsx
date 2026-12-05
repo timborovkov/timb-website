@@ -72,6 +72,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: PAGE_URL,
+    types: {},
   },
   icons: {
     icon: [{ url: "/lineguard/icon", type: "image/png" }],

@@ -151,7 +151,7 @@ export const INTERESTS = [
 ] as const;
 
 export const BIO_LEAD =
-  "Born in Tallinn, raised in Helsinki. Helsinki is home. Tallinn is where I go to focus.";
+  "I’m a self-taught engineer and founder. I lead engineering at Tecci and build my own products, mostly around AI.";
 
 export const TECHNICAL_BACKGROUND =
   "I work across application code, data, and infrastructure, mostly in TypeScript and Go. My work at Tecci includes enterprise web apps, commerce, and integrations with existing business systems. Outside that, I spend a lot of time on AI, data pipelines, and self-hosted infrastructure.";

@@ -2,21 +2,19 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { inter, spaceGrotesk } from "@/lib/fonts";
-import { SITE, EMAIL } from "@/lib/constants";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { siteJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://timb.dev";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Tim Borovkov - Founder & Software Engineer",
+    default: SITE_TITLE,
     template: "%s | Tim Borovkov",
   },
-  description:
-    "Tim Borovkov - software engineer and European federalist 🇪🇺. Over a decade of building software; co-running Tecci since 2019, co-founder of UpCharge, now building in AI and data.",
+  description: SITE_DESCRIPTION,
   applicationName: "Tim Borovkov",
   authors: [{ name: "Tim Borovkov", url: SITE_URL }],
   creator: "Tim Borovkov",
@@ -56,10 +54,9 @@ export const metadata: Metadata = {
     type: "profile",
     url: SITE_URL,
     siteName: "Tim Borovkov",
-    title: "Tim Borovkov - Founder & Software Engineer",
-    description:
-      "Software engineer and European federalist. Over a decade of building software; co-running Tecci, co-founder of UpCharge, now building in AI and data.",
-    locale: "en_US",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    locale: "en_GB",
     firstName: "Tim",
     lastName: "Borovkov",
     username: "timborovkov",
@@ -68,9 +65,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@timborovkov",
     creator: "@timborovkov",
-    title: "Tim Borovkov - Founder & Software Engineer",
-    description:
-      "Software engineer and European federalist. Over a decade of building software; co-running Tecci, co-founder of UpCharge, now building in AI and data.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   icons: {
     icon: [
@@ -81,38 +77,9 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: SITE_URL,
+    types: { "text/markdown": `${SITE_URL}/index.md` },
   },
   category: "technology",
-};
-
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: SITE.name,
-  url: SITE_URL,
-  image: `${SITE_URL}/fella.png`,
-  email: `mailto:${EMAIL}`,
-  jobTitle: "Founder & Software Engineer",
-  worksFor: [{ "@type": "Organization", name: "Tecci", url: "https://www.tecci.fi/" }],
-  sameAs: [
-    "https://x.com/timborovkov",
-    "https://www.linkedin.com/in/timborovkov",
-    "https://github.com/timborovkov",
-    "https://www.instagram.com/theborovkov",
-  ],
-  birthPlace: "Tallinn, Estonia",
-  homeLocation: { "@type": "Place", name: "Helsinki, Finland" },
-  knowsAbout: [
-    "TypeScript",
-    "Next.js",
-    "Go",
-    "AI",
-    "Startups",
-    "Europe",
-    "European federalism",
-    "Classical liberalism",
-    "Politics",
-  ],
 };
 
 export default function RootLayout({
@@ -121,7 +88,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}>
+    <html lang="en-GB" className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}>
       <body>
         {GA_ID && (
           <Script id="ga-consent-default" strategy="beforeInteractive">
@@ -137,7 +104,7 @@ gtag('consent', 'default', {
         )}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd).replace(/</g, "\\u003c") }}
         />
         {children}
       </body>

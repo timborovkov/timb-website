@@ -28,12 +28,22 @@ Create a `.env.local` with:
 NEXT_PUBLIC_SITE_URL=https://timb.dev
 ```
 
-`NEXT_PUBLIC_SITE_URL` is the canonical home URL. It's used in two places:
+`NEXT_PUBLIC_SITE_URL` is the canonical home URL:
 
-- **Metadata** (`src/app/layout.tsx`) — drives `metadataBase`, `og:url`, `canonical`, and JSON-LD `url`.
+- **Public URLs** (`src/lib/site.ts`) — drives metadata, canonical links, structured data, the sitemap, robots, and Markdown profile links.
 - **Proxy** (`src/proxy.ts`) — any request whose host doesn't match this URL's host is 308-redirected to the same path/query on the canonical host.
 
 Set the same variable in the production deploy env (e.g. Vercel project settings).
+
+## Search and AI-readable content
+
+- `/llms.txt` is a reading guide to the profile, projects, research, and contact links.
+- `/index.md` is the Markdown version of the public profile. Both endpoints are generated at build time from the same content used on the homepage, in `src/lib/constants.ts` and `src/lib/research.ts`.
+- The homepage advertises its Markdown alternate. Public pages link to `llms.txt` through a `Link` response header; the Markdown response declares the homepage as canonical.
+- `src/lib/structured-data.ts` defines the shared Person and WebSite identities and the homepage ProfilePage. Research pages refer to those identities without claiming to be established commercial services.
+- `/robots.txt` permits crawling, and `/sitemap.xml` lists the three canonical HTML pages.
+
+Keep project status and contributions accurate in the shared content. These files improve access and context; they do not guarantee rankings or citations in AI answers.
 
 ## Canonical domain redirects
 
