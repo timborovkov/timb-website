@@ -1,0 +1,37 @@
+# Weekly version updates. Minor and patch updates are grouped per ecosystem.
+# Major updates stay ungrouped. The open-PR cap is per ecosystem.
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    target-branch: master
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 8
+    groups:
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+    # Node LTS only: never propose the odd major 25, or any major from 27 up.
+    ignore:
+      - dependency-name: "@types/node"
+        versions:
+          - ">=27.0.0"
+          - "25.x"
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: master
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 8
+    groups:
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
