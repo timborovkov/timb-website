@@ -4,10 +4,11 @@ Personal website for Tim Borovkov — entrepreneur & software engineer.
 
 ## Tech Stack
 
-- [Next.js](https://nextjs.org) (App Router)
+- [Next.js](https://nextjs.org) (App Router) with `output: "export"` (static `out/`)
 - [TypeScript](https://www.typescriptlang.org)
 - [Tailwind CSS](https://tailwindcss.com) v4
 - [Framer Motion](https://www.framer.com/motion)
+- Hosted as a [Railway Website](https://docs.railway.com/websites) (static CDN, no container)
 
 ## Development
 
@@ -28,18 +29,15 @@ Create a `.env.local` with:
 NEXT_PUBLIC_SITE_URL=https://timb.dev
 ```
 
-`NEXT_PUBLIC_SITE_URL` is the canonical home URL:
+`NEXT_PUBLIC_SITE_URL` is the canonical home URL used by `src/lib/site.ts` for metadata, canonical links, structured data, the sitemap, robots, and Markdown profile links.
 
-- **Public URLs** (`src/lib/site.ts`) — drives metadata, canonical links, structured data, the sitemap, robots, and Markdown profile links.
-- **Proxy** (`src/proxy.ts`) — any request whose host doesn't match this URL's host is 308-redirected to the same path/query on the canonical host.
-
-Set the same variable in the production deploy env (e.g. Vercel project settings).
+Set the same variable in the production deploy env (Railway service variables).
 
 ## Search and AI-readable content
 
 - `/llms.txt` is a reading guide to the profile, projects, research, and contact links.
 - `/index.md` is the Markdown version of the public profile. Both endpoints are generated at build time from the same content used on the homepage, in `src/lib/constants.ts` and `src/lib/research.ts`.
-- The homepage advertises its Markdown alternate. Public pages link to `llms.txt` through a `Link` response header; the Markdown response declares the homepage as canonical.
+- The homepage advertises its Markdown alternate. Public pages link to `llms.txt` through a `Link` response header in `public/_headers` (copied into `out/` for Railway); `/index.md` also declares the homepage as canonical there.
 - `src/lib/structured-data.ts` defines the shared Person and WebSite identities and the homepage ProfilePage. Research pages refer to those identities without claiming to be established commercial services.
 - `/robots.txt` permits crawling, and `/sitemap.xml` lists the three canonical HTML pages.
 
@@ -47,19 +45,22 @@ Keep project status and contributions accurate in the shared content. These file
 
 ## Canonical domain redirects
 
-The site is reachable on `timb.dev` and `www.timb.dev`. `src/proxy.ts` enforces a single canonical host — anything other than the host in `NEXT_PUBLIC_SITE_URL` is 308-redirected to the equivalent path on the canonical host.
+Railway static Websites do **not** support host-based redirects in `_redirects` or `vercel.json` (`has` / hostname conditions are unsupported). Configure `www.timb.dev` → `timb.dev` with a Railway [Edge Rule](https://docs.railway.com/networking/edge-rules):
 
-Example: `https://www.timb.dev/about-me?x=1` → `https://timb.dev/about-me?x=1`
+1. Attach both `timb.dev` and `www.timb.dev` as custom domains on the Website service.
+2. Settings → Edge → Edge Rules → add a rule:
+   - Match: Host **is** `www.timb.dev`
+   - Action: Redirect → host `timb.dev`, status `308`, preserve path and query
 
-To change the canonical domain, update `NEXT_PUBLIC_SITE_URL` in the deploy env — no code change needed. To add a new alias domain, just point its DNS at the deployment; the proxy will redirect it automatically.
-
-> Next.js 16 renamed `middleware.ts` to `proxy.ts` (same API).
+Example: `https://www.timb.dev/workdelta?x=1` → `https://timb.dev/workdelta?x=1`
 
 ## Build
 
 ```bash
 bun run build
 ```
+
+Produces a static site in `out/`. `railway.json` sets `deploy.startCommand` to `null` so Railway can serve it as a static Website. Set **Output directory** to `out` in the Website service settings if Railpack does not detect it. `vercel.json` enables `cleanUrls` (no `.html` in URLs) with `trailingSlash: false`.
 
 ## Linting & Formatting
 
@@ -77,7 +78,7 @@ Wired up via [`@next/third-parties`](https://nextjs.org/docs/app/guides/third-pa
 
 1. Copy `.env.example` to `.env.local`.
 2. Set `NEXT_PUBLIC_GA_ID` to your GA4 measurement ID (starts with `G-`). Leave blank to disable analytics locally.
-3. Set the same variable in your hosting dashboard (Vercel → Project → Settings → Environment Variables) for production.
+3. Set the same variable in your hosting dashboard (Railway → service Variables) for production.
 
 If `NEXT_PUBLIC_GA_ID` is unset, no analytics scripts are loaded at all.
 

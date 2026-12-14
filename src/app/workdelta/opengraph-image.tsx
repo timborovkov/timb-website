@@ -5,6 +5,7 @@ import {
   shareImageSize,
 } from "./share-image";
 
+export const dynamic = "force-static";
 export const alt = shareImageAlt;
 export const size = shareImageSize;
 export const contentType = shareImageContentType;
