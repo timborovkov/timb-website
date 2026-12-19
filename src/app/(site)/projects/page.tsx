@@ -41,8 +41,8 @@ export default function ProjectsPage() {
           Not everything, of course. The rest is on{" "}
           <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
             GitHub
-          </a>
-          .
+          </a>{" "}
+          or lost to history.
         </p>
       </section>
     </>
