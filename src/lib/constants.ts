@@ -167,7 +167,7 @@ export interface Education {
 export const EDUCATION: Education[] = [
   {
     school: "Haaga-Helia University of Applied Sciences",
-    detail: "Bachelor of Business Administration, in progress",
+    detail: "Bachelor of Business Administration, finance and economy, in progress",
     period: "2021 to now",
   },
   {
