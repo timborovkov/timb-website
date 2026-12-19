@@ -122,7 +122,7 @@ export function profileMarkdown() {
       ...EDUCATION.map((entry) =>
         [entry.school, entry.detail, entry.period].filter(Boolean).join(", "),
       ),
-      "### Hackathons",
+      "### Hackathon results",
       ...HACKATHONS.map(
         (hackathon) =>
           `- ${hackathon.result}, ${hackathon.event}, ${hackathon.city}, ${hackathon.year}` +
