@@ -18,9 +18,9 @@ export const SOCIAL_LINKS = [
 /* ---------------------------------------------------------------- Home */
 
 export const INTRO = {
-  heading: "I’m Tim Borovkov, a self‑taught engineer and founder in Helsinki.",
+  heading: "I’m Tim Borovkov, a founder and software engineer in Helsinki.",
   paragraphs: [
-    "I lead engineering at Tecci, the software consultancy I’ve run with my partners since 2019, and I build my own products, mostly around AI. I started coding at 12 and have learned most of what I know by building things.",
+    "I taught myself to code at 12, sold my first app at 15, and have been building software and companies ever since. Today I’m co-founder and CTO of Tecci, a software consultancy, and I build my own products, mostly around AI.",
     "I want to automate as much work as possible so people have more freedom over how they spend their lives. That’s what draws me to AI, and what I want the products I build to contribute to.",
     "When I’m not coding, you’ll find me in political discussions. I’m a classical liberal and a European federalist 🇪🇺, and I think tech is one of Europe’s most underused levers.",
   ],
@@ -109,7 +109,7 @@ export const EARLIER_PROJECTS: Project[] = [
 /* ------------------------------------------------------------------ CV */
 
 export const CV_SUMMARY =
-  "Software engineer and founder. I work across application code, data, and infrastructure, mostly in TypeScript and Go, and I lead engineering when the work calls for a team.";
+  "Founder and software engineer. I’ve been building software for clients and for my own companies since 2015. I work across application code, data, and infrastructure, mostly in TypeScript and Go, and I lead engineering teams.";
 
 export interface Role {
   organisation: string;
@@ -125,28 +125,54 @@ export const EXPERIENCE: Role[] = [
   {
     organisation: "Tecci",
     url: "https://www.tecci.fi/",
-    title: "Partner, engineering lead",
+    title: "Co-founder, CTO",
     period: "2019 to now",
     location: "Helsinki",
     paragraphs: [
       "Tecci is the software consultancy I run with my partners. We build enterprise web apps, commerce platforms, and integrations with existing business systems for Nordic companies, including Puumerkki, Faba, and Cushman & Wakefield.",
-      "I lead engineering: architecture, delivery, and the team.",
+      "I lead the technical work: architecture, hiring, delivery, and working with clients through their projects.",
     ],
   },
   {
     organisation: "UpCharge",
     url: "https://upcharge.eu",
-    title: "Co-founder, founding CEO",
-    location: "Finland and Spain",
+    title: "Co-founder, CEO",
+    period: "2021 to 2024",
+    location: "Helsinki",
     paragraphs: [
-      "A power bank sharing network. I co-founded the company and ran it as its first CEO, then stepped back from the day-to-day to go deeper on building in AI.",
+      "A power bank sharing network. I built the first app and backend and took it from idea to market in about two months, then raised funding and ran the company as CEO.",
+      "The network grew to around 800 stations, with partners in Finland, Spain, and the Netherlands. I stepped down at the end of 2024 to go deeper on building in AI.",
+    ],
+  },
+  {
+    organisation: "Don & Branco",
+    title: "Software developer",
+    period: "2018",
+    location: "Helsinki",
+    paragraphs: [],
+  },
+  {
+    organisation: "Vertics",
+    title: "Head of innovations",
+    period: "2017 to 2018",
+    location: "Helsinki",
+    paragraphs: [
+      "Software development and sales in the company’s early days, after my agency Nyxone merged into Vertics.",
+    ],
+  },
+  {
+    organisation: "Nyxone",
+    title: "Founder",
+    period: "2015 to 2017",
+    location: "Espoo",
+    paragraphs: [
+      "A software agency I started as a teenager. Our first client was Aalto University, for an app that controlled smart learning spaces on campus.",
     ],
   },
 ];
 
 export interface Education {
   school: string;
-  url?: string;
   detail?: string;
   period?: string;
 }
@@ -154,7 +180,39 @@ export interface Education {
 export const EDUCATION: Education[] = [
   {
     school: "Haaga-Helia University of Applied Sciences",
-    url: "https://www.haaga-helia.fi/en",
+    detail: "Bachelor of Business Administration, in progress",
+    period: "2021 to now",
+  },
+  {
+    school: "Suomen Yrittäjäopisto",
+    detail: "Vocational qualification in business information technology",
+    period: "2020",
+  },
+];
+
+export interface Award {
+  title: string;
+  event: string;
+  year: string;
+  description: string;
+  url?: string;
+}
+
+export const AWARDS: Award[] = [
+  {
+    title: "Most innovative app, Huawei Challenge",
+    event: "Junction",
+    year: "2021",
+    description:
+      "A location-based buy-and-sell app that recognised an item from its photo and suggested the title, description, and tags.",
+  },
+  {
+    title: "Winner",
+    event: "Hack the Office",
+    year: "2016",
+    description:
+      "3ODEL, a 3D tool that shows building maintenance companies property data from IoT sensors. Announced at Slush.",
+    url: "https://www.caverion.com/newsroom/releases/2016/3odels-innovative-3d-visualisation-tool-for-propertydata-wins-hack-the-office/",
   },
 ];
 

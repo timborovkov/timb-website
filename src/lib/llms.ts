@@ -1,4 +1,5 @@
 import {
+  AWARDS,
   CAL_URL,
   CURRENT_PROJECTS,
   CV_SUMMARY,
@@ -24,7 +25,8 @@ function projectSummary(project: Project) {
 
 function roleSummary(role: Role) {
   const when = role.period ? ` (${role.period})` : "";
-  return `- ${role.title}, [${role.organisation}](${role.url})${when}. ${role.paragraphs.join(" ")}`;
+  const organisation = role.url ? `[${role.organisation}](${role.url})` : role.organisation;
+  return `- ${role.title}, ${organisation}${when}. ${role.paragraphs.join(" ")}`.trim();
 }
 
 function researchLines() {
@@ -119,6 +121,10 @@ export function profileMarkdown() {
       "### Education",
       ...EDUCATION.map((entry) =>
         [entry.school, entry.detail, entry.period].filter(Boolean).join(", "),
+      ),
+      "### Hackathons",
+      ...AWARDS.map(
+        (award) => `- ${award.title}, ${award.event} ${award.year}. ${award.description}`,
       ),
       "## Current projects",
       ...CURRENT_PROJECTS.map(projectDetails),
