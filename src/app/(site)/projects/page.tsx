@@ -38,13 +38,11 @@ export default function ProjectsPage() {
         </h2>
         <ProjectList projects={EARLIER_PROJECTS} />
         <p className="mt-5 text-[0.9375rem] text-muted">
-          This page covers recent work, the projects I’m proudest of. I’ve been building software
-          since 2012; older projects are on{" "}
+          Not everything, of course. The rest is on{" "}
           <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
-          , and the companies I started along the way are under{" "}
-          <Link href="/background">background</Link>.
+          .
         </p>
       </section>
     </>
