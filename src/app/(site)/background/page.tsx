@@ -89,7 +89,7 @@ export default function BackgroundPage() {
 
       <section className="mt-12" aria-labelledby="background-hackathons">
         <h2 id="background-hackathons" className="section-title mb-4">
-          Hackathons
+          Hackathon results
         </h2>
         {HACKATHONS.map((hackathon) => (
           <Row key={hackathon.event} when={hackathon.year}>
