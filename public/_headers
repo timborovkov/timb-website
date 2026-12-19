@@ -1,6 +1,18 @@
 /
   Link: </llms.txt>; rel="describedby"
 
+/projects
+  Link: </llms.txt>; rel="describedby"
+
+/background
+  Link: </llms.txt>; rel="describedby"
+
+/writing
+  Link: </llms.txt>; rel="describedby"
+
+/writing/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+
 /workdelta
   Link: </llms.txt>; rel="describedby"
 

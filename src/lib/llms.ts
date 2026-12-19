@@ -1,27 +1,59 @@
 import {
-  BIO_LEAD,
-  BIO_SECTIONS,
   CAL_URL,
   CURRENT_PROJECTS,
+  BACKGROUND_SUMMARY,
   EARLIER_PROJECTS,
+  EDUCATION,
   EMAIL,
+  EXPERIENCE,
+  HACKATHONS,
   INTERESTS,
-  MISSION,
+  INTRO,
   SITE,
+  SKILLS,
   SOCIAL_LINKS,
-  TECHNICAL_BACKGROUND,
   type Project,
+  type Role,
 } from "./constants";
 import { RESEARCH_PROJECTS } from "./research";
 import { SITE_DESCRIPTION, SITE_URL } from "./site";
-
-function projectLink(project: Project) {
-  // Archived projects point to their source rather than a retired product domain.
-  return project.status === "archived" && project.githubUrl ? project.githubUrl : project.url;
-}
+import { getPosts } from "./writing";
 
 function projectSummary(project: Project) {
-  return `- [${project.displayName ?? project.name}](${projectLink(project)}): ${project.status.replaceAll("-", " ")}. ${project.contribution} ${project.description}`;
+  return `- [${project.name}](${project.url}): ${project.state}. ${project.description}`;
+}
+
+function roleSummary(role: Role) {
+  const when = role.period ? ` (${role.period})` : "";
+  const organisation = role.url ? `[${role.organisation}](${role.url})` : role.organisation;
+  return `- ${role.title}, ${organisation}${when}. ${role.paragraphs.join(" ")}`.trim();
+}
+
+function researchLines() {
+  return RESEARCH_PROJECTS.map(
+    (project) => `- [${project.name}](${SITE_URL}${project.path}): ${project.description}`,
+  );
+}
+
+function writingLines() {
+  const posts = getPosts();
+  if (posts.length === 0) return [];
+  return [
+    "## Writing",
+    ...posts.map(
+      (post) =>
+        `- [${post.title}](${SITE_URL}/writing/${post.slug}): ${post.date}. ${post.summary}`,
+    ),
+  ];
+}
+
+function contactLines() {
+  return [
+    "## Contact",
+    `- [Email Tim](mailto:${EMAIL})`,
+    `- [Book a conversation](${CAL_URL})`,
+    ...SOCIAL_LINKS.map((link) => `- [${link.label}](${link.href})`),
+  ];
 }
 
 export function llmsIndex() {
@@ -29,37 +61,46 @@ export function llmsIndex() {
     [
       `# ${SITE.name}`,
       `> ${SITE_DESCRIPTION}`,
-      "This is Tim's personal website. Project descriptions are written in his own voice. Current work, former roles, archived projects, and early research are labelled separately.",
-      "## Profile",
-      `- [Profile in Markdown](${SITE_URL}/index.md): Biography, technical background, project contributions, interests, mission, and contact links. Generated from the same content as the homepage.`,
-      `- [Personal website](${SITE_URL}/): The human-readable version of the profile.`,
-      "## Current work",
+      "This is Tim's personal website, written in his own voice. Jobs and companies are under background; things he built on his own time are under projects. Archived projects and early research are labelled as such.",
+      "## Pages",
+      `- [Profile in Markdown](${SITE_URL}/index.md): Introduction, background, projects, interests, and contact links in one file. Generated from the same content as the site.`,
+      `- [Home](${SITE_URL}/): Introduction and current projects.`,
+      `- [Projects](${SITE_URL}/projects): Everything Tim has built, current and earlier.`,
+      `- [Background](${SITE_URL}/background): Experience, skills, education, and hackathons.`,
+      `- [Writing](${SITE_URL}/writing): Articles, also available as [RSS](${SITE_URL}/writing/feed.xml).`,
+      ...writingLines(),
+      "## Experience",
+      ...EXPERIENCE.map(roleSummary),
+      "## Current projects",
       ...CURRENT_PROJECTS.map(projectSummary),
-      "## Earlier work",
+      "## Earlier projects",
       ...EARLIER_PROJECTS.map(projectSummary),
       "## Research",
       "These are exploratory projects seeking research conversations, not established services or products for sale.",
-      ...RESEARCH_PROJECTS.map(
-        (project) => `- [${project.name}](${SITE_URL}${project.path}): ${project.description}`,
-      ),
-      "## Contact",
-      `- [Email Tim](mailto:${EMAIL})`,
-      `- [Book a conversation](${CAL_URL})`,
-      ...SOCIAL_LINKS.map((link) => `- [${link.label}](${link.href})`),
+      ...researchLines(),
+      ...contactLines(),
     ].join("\n\n") + "\n"
   );
 }
 
 function projectDetails(project: Project) {
   return [
-    `### ${project.displayName ?? project.name}`,
-    `Status: ${project.status.replaceAll("-", " ")}. Category: ${project.category}.`,
-    project.contribution,
+    `### ${project.name}`,
+    `Status: ${project.state}.`,
     project.description,
-    `[${project.status === "archived" ? "Source code" : "Project"}](${projectLink(project)})`,
-    ...(project.githubUrl && project.githubUrl !== projectLink(project)
+    `[${project.url === project.githubUrl ? "Source code" : "Project"}](${project.url})`,
+    ...(project.githubUrl && project.githubUrl !== project.url
       ? [`[Source code](${project.githubUrl})`]
       : []),
+  ].join("\n\n");
+}
+
+function roleDetails(role: Role) {
+  return [
+    `### ${role.title}, ${role.organisation}`,
+    [role.period, role.location].filter(Boolean).join(". ") + ".",
+    ...role.paragraphs,
+    ...(role.url ? [`[${role.organisation}](${role.url})`] : []),
   ].join("\n\n");
 }
 
@@ -69,28 +110,34 @@ export function profileMarkdown() {
       `# ${SITE.name}`,
       `> ${SITE_DESCRIPTION}`,
       `Personal profile. Canonical page: ${SITE_URL}/`,
-      SITE.tagline,
       "## About",
-      BIO_LEAD,
-      TECHNICAL_BACKGROUND,
-      ...BIO_SECTIONS.flatMap((section) => [`### ${section.heading}`, ...section.paragraphs]),
-      "## Current work",
+      INTRO.heading,
+      ...INTRO.paragraphs,
+      "## Background",
+      BACKGROUND_SUMMARY,
+      ...EXPERIENCE.map(roleDetails),
+      "### Skills",
+      ...SKILLS.map((skill) => `- ${skill.area}: ${skill.items}`),
+      "### Education",
+      ...EDUCATION.map((entry) =>
+        [entry.school, entry.detail, entry.period].filter(Boolean).join(", "),
+      ),
+      "### Hackathons",
+      ...HACKATHONS.map(
+        (hackathon) =>
+          `- ${hackathon.result}, ${hackathon.event}, ${hackathon.city}, ${hackathon.year}` +
+          (hackathon.project ? `, with ${hackathon.project}.` : "."),
+      ),
+      "## Current projects",
       ...CURRENT_PROJECTS.map(projectDetails),
-      "## Earlier work",
+      "## Earlier projects",
       ...EARLIER_PROJECTS.map(projectDetails),
       "## Research",
-      ...RESEARCH_PROJECTS.map(
-        (project) => `- [${project.name}](${SITE_URL}${project.path}): ${project.description}`,
-      ),
-      "## Mission",
-      MISSION.heading,
-      MISSION.body,
+      ...researchLines(),
+      ...writingLines(),
       "## Interests",
       INTERESTS.join(", ") + ".",
-      "## Contact",
-      `- [Email Tim](mailto:${EMAIL})`,
-      `- [Book a conversation](${CAL_URL})`,
-      ...SOCIAL_LINKS.map((link) => `- [${link.label}](${link.href})`),
+      ...contactLines(),
     ].join("\n\n") + "\n"
   );
 }

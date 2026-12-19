@@ -7,7 +7,7 @@ Personal website for Tim Borovkov — entrepreneur & software engineer.
 - [Next.js](https://nextjs.org) (App Router) with `output: "export"` (static `out/`)
 - [TypeScript](https://www.typescriptlang.org)
 - [Tailwind CSS](https://tailwindcss.com) v4
-- [Framer Motion](https://www.framer.com/motion)
+- [marked](https://marked.js.org) for articles written in Markdown
 - Hosted as a [Railway Website](https://docs.railway.com/websites) (static CDN, no container)
 
 ## Development
@@ -33,13 +33,38 @@ NEXT_PUBLIC_SITE_URL=https://timb.dev
 
 Set the same variable in the production deploy env (Railway service variables).
 
+## Structure
+
+- `/` introduces Tim and lists current projects, plus the latest articles once there are any.
+- `/projects` lists things he built. `/background` lists where he has worked, skills, education, and hackathons. Jobs and projects are kept apart on purpose.
+- `/writing` lists articles, each at `/writing/<slug>`, with an RSS feed at `/writing/feed.xml`.
+- `/workdelta` and `/lineguard` are standalone research pages with their own look. They are not linked from the site navigation or the projects list.
+
+All copy for the first three lives in `src/lib/constants.ts`. The pages are in `src/app/(site)/`, which shares one header and footer; styles are in `src/app/globals.css`.
+
+## Writing an article
+
+Add a Markdown file to `content/writing/`. The file name becomes the URL, so `content/writing/running-a-homelab.md` is published at `/writing/running-a-homelab`.
+
+```md
+---
+title: What I learned running a homelab
+date: 2027-01-15
+summary: One sentence for the list page, search results, and link previews.
+---
+
+The article, in Markdown.
+```
+
+Add `draft: true` to keep a file out of the build. The Writing link in the header, the homepage section, and the sitemap entries appear by themselves once the first article is published. Code blocks are not syntax highlighted.
+
 ## Search and AI-readable content
 
-- `/llms.txt` is a reading guide to the profile, projects, research, and contact links.
-- `/index.md` is the Markdown version of the public profile. Both endpoints are generated at build time from the same content used on the homepage, in `src/lib/constants.ts` and `src/lib/research.ts`.
+- `/llms.txt` is a reading guide to the profile, background, projects, research, articles, and contact links.
+- `/index.md` is the Markdown version of the public profile. Both endpoints are generated at build time from the same content used on the site, in `src/lib/constants.ts`, `src/lib/research.ts`, and `content/writing/`.
 - The homepage advertises its Markdown alternate. Public pages link to `llms.txt` through a `Link` response header in `public/_headers` (copied into `out/` for Railway); `/index.md` also declares the homepage as canonical there.
 - `src/lib/structured-data.ts` defines the shared Person and WebSite identities and the homepage ProfilePage. Research pages refer to those identities without claiming to be established commercial services.
-- `/robots.txt` permits crawling, and `/sitemap.xml` lists the three canonical HTML pages.
+- `/robots.txt` permits crawling, and `/sitemap.xml` lists the canonical HTML pages and published articles.
 
 Keep project status and contributions accurate in the shared content. These files improve access and context; they do not guarantee rankings or citations in AI answers.
 

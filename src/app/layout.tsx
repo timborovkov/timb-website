@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { inter, spaceGrotesk } from "@/lib/fonts";
+import { schibsted } from "@/lib/fonts";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { siteJsonLd } from "@/lib/structured-data";
 import "./globals.css";
@@ -77,7 +77,10 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: SITE_URL,
-    types: { "text/markdown": `${SITE_URL}/index.md` },
+    types: {
+      "text/markdown": `${SITE_URL}/index.md`,
+      "application/rss+xml": `${SITE_URL}/writing/feed.xml`,
+    },
   },
   category: "technology",
 };
@@ -88,7 +91,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-GB" className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}>
+    <html lang="en-GB" className={`${schibsted.variable} antialiased`}>
       <body>
         {GA_ID && (
           <Script id="ga-consent-default" strategy="beforeInteractive">
