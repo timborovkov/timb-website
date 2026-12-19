@@ -1,28 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  AWARDS,
-  CV_SUMMARY,
+  BACKGROUND_SUMMARY,
   EDUCATION,
-  EMAIL,
   EXPERIENCE,
+  HACKATHONS,
   INTERESTS,
-  SITE,
   SKILLS,
 } from "@/lib/constants";
 import { SITE_URL } from "@/lib/site";
 
 const description =
-  "CV of Tim Borovkov, software engineer and founder in Helsinki: experience at Tecci and UpCharge, skills, education, and hackathon wins.";
+  "Where Tim Borovkov has worked and what he has founded: Tecci, UpCharge, earlier roles, education, and hackathons.";
 
 export const metadata: Metadata = {
-  title: "CV",
+  title: "Background",
   description,
-  alternates: { canonical: `${SITE_URL}/cv` },
-  openGraph: { title: "CV | Tim Borovkov", description, url: `${SITE_URL}/cv` },
+  alternates: { canonical: `${SITE_URL}/background` },
+  openGraph: { title: "Background | Tim Borovkov", description, url: `${SITE_URL}/background` },
 };
 
-/** A CV row: when on the left, what on the right. Stacks on small screens. */
+/** A timeline row: when on the left, what on the right. Stacks on small screens. */
 function Row({ when, children }: { when?: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-x-8 gap-y-1 border-t border-rule py-5 sm:grid-cols-[8.5rem_1fr]">
@@ -32,17 +30,14 @@ function Row({ when, children }: { when?: string; children: React.ReactNode }) {
   );
 }
 
-export default function CvPage() {
+export default function BackgroundPage() {
   return (
     <>
-      <h1 className="page-title">{SITE.name}</h1>
-      <p className="mt-2 text-muted">
-        Helsinki, Finland. <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-      </p>
-      <p className="mt-6">{CV_SUMMARY}</p>
+      <h1 className="page-title">Background</h1>
+      <p className="lede mt-4">{BACKGROUND_SUMMARY}</p>
 
-      <section className="mt-12" aria-labelledby="cv-experience">
-        <h2 id="cv-experience" className="section-title mb-4">
+      <section className="mt-12" aria-labelledby="background-experience">
+        <h2 id="background-experience" className="section-title mb-4">
           Experience
         </h2>
         {EXPERIENCE.map((role) => (
@@ -69,8 +64,8 @@ export default function CvPage() {
         ))}
       </section>
 
-      <section className="mt-12" aria-labelledby="cv-skills">
-        <h2 id="cv-skills" className="section-title mb-4">
+      <section className="mt-12" aria-labelledby="background-skills">
+        <h2 id="background-skills" className="section-title mb-4">
           Skills
         </h2>
         {SKILLS.map((skill) => (
@@ -80,8 +75,8 @@ export default function CvPage() {
         ))}
       </section>
 
-      <section className="mt-12" aria-labelledby="cv-education">
-        <h2 id="cv-education" className="section-title mb-4">
+      <section className="mt-12" aria-labelledby="background-education">
+        <h2 id="background-education" className="section-title mb-4">
           Education
         </h2>
         {EDUCATION.map((entry) => (
@@ -92,29 +87,36 @@ export default function CvPage() {
         ))}
       </section>
 
-      <section className="mt-12" aria-labelledby="cv-awards">
-        <h2 id="cv-awards" className="section-title mb-4">
+      <section className="mt-12" aria-labelledby="background-hackathons">
+        <h2 id="background-hackathons" className="section-title mb-4">
           Hackathons
         </h2>
-        {AWARDS.map((award) => (
-          <Row key={award.event} when={award.year}>
+        {HACKATHONS.map((hackathon) => (
+          <Row key={hackathon.event} when={hackathon.year}>
             <h3 className="text-[1.0625rem]">
-              {award.title},{" "}
-              {award.url ? (
-                <a href={award.url} target="_blank" rel="noopener noreferrer">
-                  {award.event}
-                </a>
-              ) : (
-                award.event
-              )}
+              {hackathon.result}, {hackathon.event}
             </h3>
-            <p className="mt-1">{award.description}</p>
+            <p className="text-sm text-muted">
+              {hackathon.city}
+              {hackathon.project && (
+                <>
+                  , with{" "}
+                  {hackathon.url ? (
+                    <a href={hackathon.url} target="_blank" rel="noopener noreferrer">
+                      {hackathon.project}
+                    </a>
+                  ) : (
+                    hackathon.project
+                  )}
+                </>
+              )}
+            </p>
           </Row>
         ))}
       </section>
 
-      <section className="mt-12" aria-labelledby="cv-interests">
-        <h2 id="cv-interests" className="section-title mb-4">
+      <section className="mt-12" aria-labelledby="background-interests">
+        <h2 id="background-interests" className="section-title mb-4">
           Outside work
         </h2>
         <p>{INTERESTS.join(", ")}.</p>

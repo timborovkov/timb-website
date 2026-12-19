@@ -9,7 +9,7 @@ export function SiteHeader({ showWriting }: { showWriting: boolean }) {
   const links = [
     { href: "/projects", label: "Projects" },
     ...(showWriting ? [{ href: "/writing", label: "Writing" }] : []),
-    { href: "/cv", label: "CV" },
+    { href: "/background", label: "Background" },
   ];
 
   return (

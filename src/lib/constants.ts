@@ -28,7 +28,7 @@ export const INTRO = {
 
 /* ------------------------------------------------------------ Projects */
 
-/** Things I built. Jobs and companies live in the CV below. */
+/** Things I built. Jobs and companies live under Background below. */
 export interface Project {
   name: string;
   /** Where the name links: the product if it is live, otherwise the source. */
@@ -52,15 +52,6 @@ export const CURRENT_PROJECTS: Project[] = [
       "A shared work record that helps teams keep track of decisions and commitments. It brings chats, meetings, and documents together, with links back to the original sources.",
   },
   {
-    name: "Tim’s Agent Skills",
-    url: "https://github.com/timborovkov/tims-agent-skills",
-    githubUrl: "https://github.com/timborovkov/tims-agent-skills",
-    state: "Open source",
-    featured: true,
-    description:
-      "Reusable workflows for coding agents, from code review and testing to release documentation. They turn my development practices into instructions that work across Codex, Claude Code, Cursor, and other agents.",
-  },
-  {
     name: "AI Plan Index",
     url: "https://plans.timb.dev/",
     githubUrl: "https://github.com/timborovkov/ai-plan-index",
@@ -68,6 +59,15 @@ export const CURRENT_PROJECTS: Project[] = [
     featured: true,
     description:
       "I built it to help me choose a coding subscription. It compares plan prices, model benchmarks, and estimated usage so you can see what each subscription costs and how much it includes.",
+  },
+  {
+    name: "Tim’s Agent Skills",
+    url: "https://github.com/timborovkov/tims-agent-skills",
+    githubUrl: "https://github.com/timborovkov/tims-agent-skills",
+    state: "Open source",
+    featured: true,
+    description:
+      "Reusable workflows for coding agents, from code review and testing to release documentation. They turn my development practices into instructions that work across Codex, Claude Code, Cursor, and other agents.",
   },
   {
     name: "Orbit",
@@ -96,19 +96,11 @@ export const EARLIER_PROJECTS: Project[] = [
     description:
       "An AI meeting assistant with integrations for 25+ tools. It joined calls on Zoom, Meet, Teams, and Webex to produce transcripts, summaries, and action items.",
   },
-  {
-    name: "Raccoon Nest",
-    url: "https://github.com/timborovkov/raccoon-nest",
-    githubUrl: "https://github.com/timborovkov/raccoon-nest",
-    state: "Archived",
-    description:
-      "A home cloud that can be recovered from a USB drive. Two machines host photo storage, file sync, Git, scheduling, and local AI tools, with the configurations and recovery runbooks published.",
-  },
 ];
 
-/* ------------------------------------------------------------------ CV */
+/* ---------------------------------------------------------- Background */
 
-export const CV_SUMMARY =
+export const BACKGROUND_SUMMARY =
   "Founder and software engineer. I’ve been building software for clients and for my own companies since 2015. I work across application code, data, and infrastructure, mostly in TypeScript and Go, and I lead engineering teams.";
 
 export interface Role {
@@ -153,21 +145,16 @@ export const EXPERIENCE: Role[] = [
   },
   {
     organisation: "Vertics",
-    title: "Head of innovations",
+    title: "Software developer",
     period: "2017 to 2018",
     location: "Helsinki",
-    paragraphs: [
-      "Software development and sales in the company’s early days, after my agency Nyxone merged into Vertics.",
-    ],
+    paragraphs: [],
   },
   {
-    organisation: "Nyxone",
-    title: "Founder",
-    period: "2015 to 2017",
-    location: "Espoo",
-    paragraphs: [
-      "A software agency I started as a teenager. Our first client was Aalto University, for an app that controlled smart learning spaces on campus.",
-    ],
+    organisation: "own clients",
+    title: "Freelance software developer",
+    period: "2015 to 2019",
+    paragraphs: [],
   },
 ];
 
@@ -190,28 +177,45 @@ export const EDUCATION: Education[] = [
   },
 ];
 
-export interface Award {
-  title: string;
+export interface Hackathon {
+  result: string;
   event: string;
+  city: string;
   year: string;
-  description: string;
+  /** What we built. */
+  project?: string;
   url?: string;
 }
 
-export const AWARDS: Award[] = [
+/** Wins and finals only; I have been to many more. */
+export const HACKATHONS: Hackathon[] = [
   {
-    title: "Most innovative app, Huawei Challenge",
-    event: "Junction",
-    year: "2021",
-    description:
-      "A location-based buy-and-sell app that recognised an item from its photo and suggested the title, description, and tags.",
+    result: "Winner",
+    event: "The Build Room AI Mobile App Hackathon",
+    city: "Leicester",
+    year: "2026",
+    project: "Daystride",
+    url: "https://github.com/timborovkov/daystride",
   },
   {
-    title: "Winner",
+    result: "Finalist",
+    event: "LotusHacks",
+    city: "Ho Chi Minh City",
+    year: "2026",
+    project: "Vernix",
+  },
+  {
+    result: "Most innovative app, Huawei Challenge",
+    event: "Junction",
+    city: "Helsinki",
+    year: "2021",
+  },
+  {
+    result: "Winner",
     event: "Hack the Office",
+    city: "Helsinki",
     year: "2016",
-    description:
-      "3ODEL, a 3D tool that shows building maintenance companies property data from IoT sensors. Announced at Slush.",
+    project: "3ODEL",
     url: "https://www.caverion.com/newsroom/releases/2016/3odels-innovative-3d-visualisation-tool-for-propertydata-wins-hack-the-office/",
   },
 ];

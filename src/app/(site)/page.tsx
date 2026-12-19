@@ -21,8 +21,8 @@ export default function Home() {
           <p key={paragraph}>{paragraph}</p>
         ))}
         <p>
-          The <Link href="/projects">projects</Link> page has what I’ve built, and the{" "}
-          <Link href="/cv">CV</Link> has where I’ve worked.
+          The <Link href="/projects">projects</Link> page has what I’ve built, and{" "}
+          <Link href="/background">background</Link> has where I’ve worked.
         </p>
       </div>
 

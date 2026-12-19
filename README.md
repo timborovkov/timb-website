@@ -36,9 +36,9 @@ Set the same variable in the production deploy env (Railway service variables).
 ## Structure
 
 - `/` introduces Tim and lists current projects, plus the latest articles once there are any.
-- `/projects` lists things he built. `/cv` lists where he has worked, skills, and education. Jobs and projects are kept apart on purpose.
+- `/projects` lists things he built. `/background` lists where he has worked, skills, education, and hackathons. Jobs and projects are kept apart on purpose.
 - `/writing` lists articles, each at `/writing/<slug>`, with an RSS feed at `/writing/feed.xml`.
-- `/workdelta` and `/lineguard` are standalone research pages with their own look.
+- `/workdelta` and `/lineguard` are standalone research pages with their own look. They are not linked from the site navigation or the projects list.
 
 All copy for the first three lives in `src/lib/constants.ts`. The pages are in `src/app/(site)/`, which shares one header and footer; styles are in `src/app/globals.css`.
 
@@ -60,7 +60,7 @@ Add `draft: true` to keep a file out of the build. The Writing link in the heade
 
 ## Search and AI-readable content
 
-- `/llms.txt` is a reading guide to the profile, CV, projects, research, articles, and contact links.
+- `/llms.txt` is a reading guide to the profile, background, projects, research, articles, and contact links.
 - `/index.md` is the Markdown version of the public profile. Both endpoints are generated at build time from the same content used on the site, in `src/lib/constants.ts`, `src/lib/research.ts`, and `content/writing/`.
 - The homepage advertises its Markdown alternate. Public pages link to `llms.txt` through a `Link` response header in `public/_headers` (copied into `out/` for Railway); `/index.md` also declares the homepage as canonical there.
 - `src/lib/structured-data.ts` defines the shared Person and WebSite identities and the homepage ProfilePage. Research pages refer to those identities without claiming to be established commercial services.

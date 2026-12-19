@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE_URL}/projects`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/cv`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/background`, changeFrequency: "monthly", priority: 0.8 },
     // The writing index joins the sitemap with the first published article.
     ...(posts.length > 0
       ? [{ url: `${SITE_URL}/writing`, changeFrequency: "weekly" as const, priority: 0.8 }]

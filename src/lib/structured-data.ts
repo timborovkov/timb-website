@@ -1,4 +1,4 @@
-import { CV_SUMMARY, EMAIL, SITE, SOCIAL_LINKS } from "./constants";
+import { BACKGROUND_SUMMARY, EMAIL, SITE, SOCIAL_LINKS } from "./constants";
 import { PERSON_ID, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, WEBSITE_ID } from "./site";
 
 export const siteJsonLd = {
@@ -19,7 +19,7 @@ export const siteJsonLd = {
       name: SITE.name,
       alternateName: "timborovkov",
       url: SITE_URL,
-      description: CV_SUMMARY,
+      description: BACKGROUND_SUMMARY,
       email: `mailto:${EMAIL}`,
       jobTitle: "Founder & Software Engineer",
       worksFor: { "@type": "Organization", name: "Tecci", url: "https://www.tecci.fi/" },
