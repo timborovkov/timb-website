@@ -9,128 +9,165 @@ export const EMAIL = "me@timb.dev";
 export const CAL_URL = "https://cal.com/timbo";
 
 export const SOCIAL_LINKS = [
-  { label: "X", href: "https://x.com/timborovkov", icon: "x" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/timborovkov", icon: "linkedin" },
-  { label: "Instagram", href: "https://www.instagram.com/theborovkov", icon: "instagram" },
-  { label: "GitHub", href: "https://github.com/timborovkov", icon: "github" },
+  { label: "GitHub", href: "https://github.com/timborovkov" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/timborovkov" },
+  { label: "X", href: "https://x.com/timborovkov" },
+  { label: "Instagram", href: "https://www.instagram.com/theborovkov" },
 ] as const;
 
-export type ProjectStatus =
-  "live" | "coming-soon" | "piloting" | "ongoing" | "former-role" | "archived";
+/* ---------------------------------------------------------------- Home */
 
+export const INTRO = {
+  heading: "I’m Tim Borovkov, a self‑taught engineer and founder in Helsinki.",
+  paragraphs: [
+    "I lead engineering at Tecci, the software consultancy I’ve run with my partners since 2019, and I build my own products, mostly around AI. I started coding at 12 and have learned most of what I know by building things.",
+    "I want to automate as much work as possible so people have more freedom over how they spend their lives. That’s what draws me to AI, and what I want the products I build to contribute to.",
+    "When I’m not coding, you’ll find me in political discussions. I’m a classical liberal and a European federalist 🇪🇺, and I think tech is one of Europe’s most underused levers.",
+  ],
+} as const;
+
+/* ------------------------------------------------------------ Projects */
+
+/** Things I built. Jobs and companies live in the CV below. */
 export interface Project {
   name: string;
-  displayName?: string;
+  /** Where the name links: the product if it is live, otherwise the source. */
   url: string;
-  status: ProjectStatus;
-  contribution: string;
-  description: string;
-  category: string;
-  featured?: boolean;
-  openSource?: boolean;
   githubUrl?: string;
+  /** One or two plain words on where the project stands. */
+  state: "Piloting" | "Live" | "Open source" | "Archived";
+  description: string;
+  /** Shown on the homepage. */
+  featured?: boolean;
 }
 
 export const CURRENT_PROJECTS: Project[] = [
   {
     name: "The Timeline",
     url: "https://thetimeline.cc",
-    status: "piloting",
-    category: "Team Memory",
-    featured: true,
-    openSource: true,
     githubUrl: "https://github.com/timborovkov/the-timeline-ai",
-    contribution:
-      "I’m building The Timeline to help teams keep track of decisions and commitments.",
+    state: "Piloting",
+    featured: true,
     description:
-      "It brings chats, meetings, and documents into a shared work record, with links back to the original sources.",
+      "A shared work record that helps teams keep track of decisions and commitments. It brings chats, meetings, and documents together, with links back to the original sources.",
   },
   {
-    name: "Tecci",
-    url: "https://www.tecci.fi/",
-    status: "ongoing",
-    category: "Agency",
-    contribution:
-      "I lead engineering at Tecci, which I’ve been running with my partners since 2019.",
-    description:
-      "Our work spans enterprise web apps, commerce platforms, and integrations for clients including Puumerkki, Faba, and Cushman & Wakefield.",
-  },
-  {
-    name: "Tim's Agent Skills",
+    name: "Tim’s Agent Skills",
     url: "https://github.com/timborovkov/tims-agent-skills",
-    status: "ongoing",
-    category: "Agent Skills",
-    openSource: true,
     githubUrl: "https://github.com/timborovkov/tims-agent-skills",
-    contribution:
-      "I write reusable workflows for coding agents, from code review and testing to release documentation.",
+    state: "Open source",
+    featured: true,
     description:
-      "The collection turns my development practices into instructions that work across Codex, Claude Code, Cursor, and other agents.",
+      "Reusable workflows for coding agents, from code review and testing to release documentation. They turn my development practices into instructions that work across Codex, Claude Code, Cursor, and other agents.",
   },
   {
     name: "AI Plan Index",
     url: "https://plans.timb.dev/",
-    status: "live",
-    category: "Side project",
-    openSource: true,
     githubUrl: "https://github.com/timborovkov/ai-plan-index",
-    contribution: "I built AI Plan Index to help me choose a coding subscription.",
+    state: "Live",
+    featured: true,
     description:
-      "It compares plan prices, model benchmarks, and estimated usage so you can see what each subscription costs and how much usage it includes.",
+      "I built it to help me choose a coding subscription. It compares plan prices, model benchmarks, and estimated usage so you can see what each subscription costs and how much it includes.",
+  },
+  {
+    name: "Orbit",
+    url: "https://github.com/timborovkov/orbit",
+    githubUrl: "https://github.com/timborovkov/orbit",
+    state: "Open source",
+    description:
+      "Agents that work in the social orbit of a business, discovering people and opportunities.",
   },
 ];
 
 export const EARLIER_PROJECTS: Project[] = [
   {
-    name: "UpCharge",
-    url: "https://upcharge.eu",
-    status: "former-role",
-    category: "Sharing Economy",
-    contribution: "I co-founded UpCharge and served as its founding CEO.",
-    description:
-      "A power bank sharing network in Finland and Spain. I’ve since moved on to building in AI.",
-  },
-  {
     name: "IRMIN",
-    displayName: "IRMIN",
-    url: "https://irmin.co",
-    status: "archived",
-    category: "Data Infrastructure",
-    openSource: true,
+    url: "https://github.com/timborovkov/irmin",
     githubUrl: "https://github.com/timborovkov/irmin",
-    contribution: "I built IRMIN to give AI agents access to versioned data.",
+    state: "Archived",
     description:
-      "It ingests data from different sources, tracks changes, and serves relevant context to agents. The project is archived; the code is open source.",
+      "A data platform that gave AI agents access to versioned data. It ingested data from different sources, tracked changes, and served relevant context to agents.",
   },
   {
     name: "Vernix",
     url: "https://github.com/timborovkov/Vernix",
-    status: "archived",
-    category: "AI SaaS",
-    openSource: true,
     githubUrl: "https://github.com/timborovkov/Vernix",
-    contribution: "I built Vernix, an AI meeting assistant with integrations for 25+ tools.",
+    state: "Archived",
     description:
-      "It joined calls on Zoom, Meet, Teams, and Webex to produce transcripts, summaries, and action items. No longer live; the code is on GitHub.",
+      "An AI meeting assistant with integrations for 25+ tools. It joined calls on Zoom, Meet, Teams, and Webex to produce transcripts, summaries, and action items.",
   },
   {
-    name: "RaccoonNest",
-    displayName: "Raccoon Nest",
+    name: "Raccoon Nest",
     url: "https://github.com/timborovkov/raccoon-nest",
-    status: "archived",
-    category: "Homelab",
-    openSource: true,
     githubUrl: "https://github.com/timborovkov/raccoon-nest",
-    contribution: "I built and documented a home cloud that can be recovered from a USB drive.",
+    state: "Archived",
     description:
-      "Two machines host photo storage, file sync, Git, scheduling, and local AI tools. The configurations and recovery runbooks are open source.",
+      "A home cloud that can be recovered from a USB drive. Two machines host photo storage, file sync, Git, scheduling, and local AI tools, with the configurations and recovery runbooks published.",
   },
 ];
 
-export const MISSION = {
-  heading: "More freedom over how we spend our lives.",
-  body: "I want to automate as much work as possible so people can pursue what matters to them. That’s what draws me to AI, and what I want the products I build to contribute to.",
-};
+/* ------------------------------------------------------------------ CV */
+
+export const CV_SUMMARY =
+  "Software engineer and founder. I work across application code, data, and infrastructure, mostly in TypeScript and Go, and I lead engineering when the work calls for a team.";
+
+export interface Role {
+  organisation: string;
+  url?: string;
+  title: string;
+  /** Leave out rather than guess. */
+  period?: string;
+  location?: string;
+  paragraphs: string[];
+}
+
+export const EXPERIENCE: Role[] = [
+  {
+    organisation: "Tecci",
+    url: "https://www.tecci.fi/",
+    title: "Partner, engineering lead",
+    period: "2019 to now",
+    location: "Helsinki",
+    paragraphs: [
+      "Tecci is the software consultancy I run with my partners. We build enterprise web apps, commerce platforms, and integrations with existing business systems for Nordic companies, including Puumerkki, Faba, and Cushman & Wakefield.",
+      "I lead engineering: architecture, delivery, and the team.",
+    ],
+  },
+  {
+    organisation: "UpCharge",
+    url: "https://upcharge.eu",
+    title: "Co-founder, founding CEO",
+    location: "Finland and Spain",
+    paragraphs: [
+      "A power bank sharing network. I co-founded the company and ran it as its first CEO, then stepped back from the day-to-day to go deeper on building in AI.",
+    ],
+  },
+];
+
+export interface Education {
+  school: string;
+  url?: string;
+  detail?: string;
+  period?: string;
+}
+
+export const EDUCATION: Education[] = [
+  {
+    school: "Haaga-Helia University of Applied Sciences",
+    url: "https://www.haaga-helia.fi/en",
+  },
+];
+
+export const SKILLS: { area: string; items: string }[] = [
+  { area: "Languages", items: "TypeScript, Go" },
+  {
+    area: "Product engineering",
+    items: "Enterprise web apps, commerce platforms, integrations with existing business systems",
+  },
+  { area: "AI and data", items: "LLM applications, AI agents, data pipelines" },
+  { area: "Infrastructure", items: "Self-hosted infrastructure" },
+  { area: "Leadership", items: "Software architecture, engineering leadership" },
+];
 
 export const INTERESTS = [
   "Startups",
@@ -149,38 +186,3 @@ export const INTERESTS = [
   "Karaoke",
   "Techno",
 ] as const;
-
-export const BIO_LEAD =
-  "I’m a self-taught engineer and founder. I lead engineering at Tecci and build my own products, mostly around AI.";
-
-export const TECHNICAL_BACKGROUND =
-  "I work across application code, data, and infrastructure, mostly in TypeScript and Go. My work at Tecci includes enterprise web apps, commerce, and integrations with existing business systems. Outside that, I spend a lot of time on AI, data pipelines, and self-hosted infrastructure.";
-
-export const BIO_SECTIONS: { heading: string; paragraphs: string[] }[] = [
-  {
-    heading: "Craft",
-    paragraphs: [
-      "I'm self-taught and have learned most of what I know by building things. I work end to end, from the architecture to the product people use, and I lead engineering when the work calls for a team.",
-    ],
-  },
-  {
-    heading: "Companies",
-    paragraphs: [
-      "Tecci is the software consultancy I've been running with my partners since 2019. We build enterprise web apps, commerce, and integrations for Nordic companies.",
-      "I co-founded UpCharge, a power bank sharing network in Finland and Spain, and served as its founding CEO. I've since moved on to building in AI.",
-    ],
-  },
-  {
-    heading: "Life",
-    paragraphs: [
-      "Most of my spare time goes into side projects, especially AI and data. The past few years have been about getting sharper as an engineer, an architect, and a founder.",
-      "I spend much of the year working remotely while travelling.",
-    ],
-  },
-  {
-    heading: "Beliefs",
-    paragraphs: [
-      "When I'm not coding, you'll find me in political discussions. I'm a classical liberal and a European federalist 🇪🇺. I advocate for free-market liberalism, open societies, and a more united, sovereign Europe. Tech is one of our most underused levers: the fastest way to build the scale and productivity Europe needs to stand on its own.",
-    ],
-  },
-];

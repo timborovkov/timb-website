@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
-export const alt = "Tim Borovkov - Founder & Software Engineer";
+export const alt = "Tim Borovkov, founder and software engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,18 +14,23 @@ export default async function Image() {
         display: "flex",
         flexDirection: "column",
         alignItems: "flex-start",
-        justifyContent: "center",
+        justifyContent: "space-between",
         padding: "80px",
-        background: "linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%)",
-        color: "#fafafa",
+        background: "#0033a0",
+        color: "#ffffff",
         fontFamily: "sans-serif",
       }}
     >
-      <div style={{ fontSize: 120, fontWeight: 700, letterSpacing: "-0.02em" }}>Tim Borovkov</div>
-      <div style={{ fontSize: 40, marginTop: 24, color: "#a3a3a3" }}>
-        Founder & Software Engineer
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ fontSize: 112, fontWeight: 700, letterSpacing: "-0.03em" }}>Tim Borovkov</div>
+        <div style={{ fontSize: 42, marginTop: 20, color: "#d6defa" }}>
+          Founder and software engineer
+        </div>
       </div>
-      <div style={{ fontSize: 28, marginTop: 40, color: "#737373" }}>timb.dev</div>
+      <div style={{ display: "flex", alignItems: "center", fontSize: 32 }}>
+        <div style={{ width: 56, height: 8, background: "#ffcc00", marginRight: 20 }} />
+        timb.dev
+      </div>
     </div>,
     { ...size },
   );
