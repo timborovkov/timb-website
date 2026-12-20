@@ -1,9 +1,9 @@
 import { CAL_URL, EMAIL, SOCIAL_LINKS } from "@/lib/constants";
 import { OutboundLink } from "./outbound-link";
 
-export function ContactLinks() {
+export function ContactLinks({ className = "" }: { className?: string }) {
   return (
-    <ul className="flex flex-wrap gap-x-6 gap-y-1">
+    <ul className={`flex flex-wrap gap-x-6 gap-y-1 ${className}`}>
       <li>
         <OutboundLink href={`mailto:${EMAIL}`} label="Email" type="email">
           {EMAIL}
