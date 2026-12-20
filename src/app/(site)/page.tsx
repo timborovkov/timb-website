@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContactLinks } from "@/components/contact-links";
 import { PostList } from "@/components/post-list";
 import { ProjectList } from "@/components/project-list";
 import { CURRENT_PROJECTS, INTRO } from "@/lib/constants";
@@ -16,6 +17,7 @@ export default function Home() {
       />
 
       <h1 className="page-title">{INTRO.heading}</h1>
+      <ContactLinks className="mt-6 text-[0.9375rem]" />
       <div className="mt-8 space-y-5">
         {INTRO.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
