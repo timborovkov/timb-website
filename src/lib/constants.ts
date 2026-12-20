@@ -18,7 +18,7 @@ export const SOCIAL_LINKS = [
 /* ---------------------------------------------------------------- Home */
 
 export const INTRO = {
-  heading: "I’m Tim Borovkov, a founder and software engineer in Helsinki.",
+  heading: "I’m Tim Borovkov, a founder and software engineer based in Helsinki.",
   paragraphs: [
     "I taught myself to code at 12, sold my first app at 15, and have been building software and companies ever since. Today I’m co-founder and CTO of Tecci, a software consultancy, and I build my own products, mostly around AI.",
     "I want to automate as much work as possible so people have more freedom over how they spend their lives. That’s what draws me to AI, and what I want the products I build to contribute to.",
