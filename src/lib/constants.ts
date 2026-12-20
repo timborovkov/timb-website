@@ -61,21 +61,21 @@ export const CURRENT_PROJECTS: Project[] = [
       "I built it to help me choose a coding subscription. It compares plan prices, model benchmarks, and estimated usage so you can see what each subscription costs and how much it includes.",
   },
   {
-    name: "Tim’s Agent Skills",
-    url: "https://github.com/timborovkov/tims-agent-skills",
-    githubUrl: "https://github.com/timborovkov/tims-agent-skills",
-    state: "Open source",
-    featured: true,
-    description:
-      "Reusable workflows for coding agents, from code review and testing to release documentation. They turn my development practices into instructions that work across Codex, Claude Code, Cursor, and other agents.",
-  },
-  {
     name: "Orbit",
     url: "https://github.com/timborovkov/orbit",
     githubUrl: "https://github.com/timborovkov/orbit",
     state: "Open source",
+    featured: true,
     description:
       "Agents that work in the social orbit of a business, discovering people and opportunities.",
+  },
+  {
+    name: "Tim’s Agent Skills",
+    url: "https://github.com/timborovkov/tims-agent-skills",
+    githubUrl: "https://github.com/timborovkov/tims-agent-skills",
+    state: "Open source",
+    description:
+      "Reusable workflows for coding agents, from code review and testing to release documentation. They turn my development practices into instructions that work across Codex, Claude Code, Cursor, and other agents.",
   },
 ];
 
