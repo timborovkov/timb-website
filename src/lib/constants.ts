@@ -129,11 +129,11 @@ export const EXPERIENCE: Role[] = [
     organisation: "UpCharge",
     url: "https://upcharge.eu",
     title: "Co-founder, CEO",
-    period: "2021 to 2024",
+    period: "2021 to 2023",
     location: "Helsinki",
     paragraphs: [
       "A power bank sharing network. I built the first app and backend and took it from idea to market in about two months, then raised funding and ran the company as CEO.",
-      "The network grew to around 800 stations, with partners in Finland, Spain, and the Netherlands. I stepped down at the end of 2024 to go deeper on building in AI.",
+      "The network grew to around 800 stations, with partners in Finland, Spain, and the Netherlands. I stepped down as CEO in 2023 to go deeper on building in AI.",
     ],
   },
   {
