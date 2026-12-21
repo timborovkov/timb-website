@@ -81,6 +81,14 @@ export const CURRENT_PROJECTS: Project[] = [
 
 export const EARLIER_PROJECTS: Project[] = [
   {
+    name: "Potkukelkka",
+    url: "https://potkukelkka.timb.dev",
+    githubUrl: "https://github.com/timborovkov/potkukelkka",
+    state: "Live",
+    description:
+      "A one-off for Christmas 2026: a 3D browser game about delivering parcels by kicksled at the Helsinki Christmas market. Claude wrote all of it from a few short prompts.",
+  },
+  {
     name: "IRMIN",
     url: "https://github.com/timborovkov/irmin",
     githubUrl: "https://github.com/timborovkov/irmin",
