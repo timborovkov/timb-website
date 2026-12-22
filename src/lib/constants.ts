@@ -10,6 +10,7 @@ export const CAL_URL = "https://cal.com/timbo";
 
 export const SOCIAL_LINKS = [
   { label: "GitHub", href: "https://github.com/timborovkov" },
+  { label: "Hugging Face", href: "https://huggingface.co/timborovkov" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/timborovkov" },
   { label: "X", href: "https://x.com/timborovkov" },
   { label: "Instagram", href: "https://www.instagram.com/theborovkov" },
