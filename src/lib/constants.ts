@@ -78,6 +78,10 @@ export const CURRENT_PROJECTS: Project[] = [
     description:
       "Reusable workflows for coding agents, from code review and testing to release documentation. They turn my development practices into instructions that work across Codex, Claude Code, Cursor, and other agents.",
   },
+];
+
+/** Models I trained, and the datasets and evaluations around them. Not products that use AI. */
+export const ML_PROJECTS: Project[] = [
   {
     name: "Decision Extractor",
     url: "https://huggingface.co/timborovkov/qwen3.5-4b-decision-extractor",
@@ -89,14 +93,6 @@ export const CURRENT_PROJECTS: Project[] = [
 ];
 
 export const EARLIER_PROJECTS: Project[] = [
-  {
-    name: "Potkukelkka",
-    url: "https://potkukelkka.timb.dev",
-    githubUrl: "https://github.com/timborovkov/potkukelkka",
-    state: "Live",
-    description:
-      "A one-off for Christmas 2026: a 3D browser game about delivering parcels by kicksled at the Helsinki Christmas market. Claude wrote all of it from a few short prompts.",
-  },
   {
     name: "IRMIN",
     url: "https://github.com/timborovkov/irmin",
@@ -112,6 +108,34 @@ export const EARLIER_PROJECTS: Project[] = [
     state: "Archived",
     description:
       "An AI meeting assistant with integrations for 25+ tools. It joined calls on Zoom, Meet, Teams, and Webex to produce transcripts, summaries, and action items.",
+  },
+];
+
+/** Small one-offs, kept apart from the real projects. */
+export const DOODLES: Project[] = [
+  {
+    name: "Potkukelkka",
+    url: "https://potkukelkka.timb.dev",
+    githubUrl: "https://github.com/timborovkov/potkukelkka",
+    state: "Live",
+    description:
+      "A one-off for Christmas 2026: a 3D browser game about delivering parcels by kicksled at the Helsinki Christmas market. Claude wrote all of it from a few short prompts.",
+  },
+  {
+    name: "Finland’s economy in 3D",
+    url: "https://finland-economy-2026.timb.dev",
+    githubUrl: "https://github.com/timborovkov/finland-economy-2026",
+    state: "Live",
+    description:
+      "An interactive 3D model of Finland’s economy, built from public statistics. It maps jobs, production, trade, and public money, and lets you test how a shock would spread between industries.",
+  },
+  {
+    name: "Finnish substation",
+    url: "https://finnish-substation.timb.dev",
+    githubUrl: "https://github.com/timborovkov/finnish-substation-visualization",
+    state: "Live",
+    description:
+      "A 3D model of a large Finnish electricity substation, explained for people who have never looked inside one. Take the tour, or open up a machine and pull it apart layer by layer.",
   },
 ];
 

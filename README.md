@@ -36,7 +36,7 @@ Set the same variable in the production deploy env (Railway service variables).
 ## Structure
 
 - `/` introduces Tim and lists current projects, plus the latest articles once there are any.
-- `/projects` lists things he built. `/background` lists where he has worked, skills, education, and hackathons. Jobs and projects are kept apart on purpose.
+- `/projects` lists things he built, split into current projects, machine learning (models he trained, not products that use AI), earlier projects, and doodles (small one-offs). `/background` lists where he has worked, skills, education, and hackathons. Jobs and projects are kept apart on purpose.
 - `/writing` lists articles, each at `/writing/<slug>`, with an RSS feed at `/writing/feed.xml`.
 - `/workdelta` and `/lineguard` are standalone research pages with their own look. They are not linked from the site navigation or the projects list.
 
