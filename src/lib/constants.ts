@@ -78,6 +78,14 @@ export const CURRENT_PROJECTS: Project[] = [
     description:
       "Reusable workflows for coding agents, from code review and testing to release documentation. They turn my development practices into instructions that work across Codex, Claude Code, Cursor, and other agents.",
   },
+  {
+    name: "Decision Extractor",
+    url: "https://huggingface.co/timborovkov/qwen3.5-4b-decision-extractor",
+    githubUrl: "https://github.com/timborovkov/decision-action-extractor",
+    state: "Open source",
+    description:
+      "A small language model, fine-tuned from Qwen3.5-4B, that pulls decisions, action items, and open questions out of chats, emails, and meeting transcripts. Each decision comes with a verbatim quote from the source.",
+  },
 ];
 
 export const EARLIER_PROJECTS: Project[] = [
