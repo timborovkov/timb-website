@@ -137,6 +137,14 @@ export const DOODLES: Project[] = [
     description:
       "A 3D model of a large Finnish electricity substation, explained for people who have never looked inside one. Take the tour, or open up a machine and pull it apart layer by layer.",
   },
+  {
+    name: "Economics atlas",
+    url: "https://economics-atlas.timb.dev",
+    githubUrl: "https://github.com/timborovkov/economics-atlas",
+    state: "Live",
+    description:
+      "A drawn map of economics with 29 small simulations to play with, from coffee prices to bank failures. Behind it are 140 lessons with graphs you can drag, worked examples, and practice exams.",
+  },
 ];
 
 /* ---------------------------------------------------------- Background */
