@@ -145,6 +145,14 @@ export const DOODLES: Project[] = [
     description:
       "A drawn map of economics with 29 small simulations to play with, from coffee prices to bank failures. Behind it are 140 lessons with graphs you can drag, worked examples, and practice exams.",
   },
+  {
+    name: "Gradient Ascent",
+    url: "https://gradient-ascent.timb.dev",
+    githubUrl: "https://github.com/timborovkov/gradient-ascent",
+    state: "Live",
+    description:
+      "A 3D game for learning AI, from school maths to open research. You climb a mountain of 19 islands, each with a lab to play with and short lessons, 133 in all.",
+  },
 ];
 
 /* ---------------------------------------------------------- Background */
