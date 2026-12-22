@@ -62,7 +62,7 @@ export const CURRENT_PROJECTS: Project[] = [
   },
   {
     name: "Orbit",
-    url: "https://github.com/timborovkov/orbit",
+    url: "https://orbit.timb.dev",
     githubUrl: "https://github.com/timborovkov/orbit",
     state: "Open source",
     featured: true,
