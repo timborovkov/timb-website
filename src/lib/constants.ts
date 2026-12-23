@@ -70,14 +70,6 @@ export const CURRENT_PROJECTS: Project[] = [
     description:
       "Agents that work in the social orbit of a business, discovering people and opportunities.",
   },
-  {
-    name: "Tim’s Agent Skills",
-    url: "https://github.com/timborovkov/tims-agent-skills",
-    githubUrl: "https://github.com/timborovkov/tims-agent-skills",
-    state: "Open source",
-    description:
-      "Reusable workflows for coding agents, from code review and testing to release documentation. They turn my development practices into instructions that work across Codex, Claude Code, Cursor, and other agents.",
-  },
 ];
 
 /** Models I trained, and the datasets and evaluations around them. Not products that use AI. */
