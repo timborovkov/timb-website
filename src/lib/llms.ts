@@ -1,4 +1,5 @@
 import {
+  AGENT_SKILLS_URL,
   CAL_URL,
   CURRENT_PROJECTS,
   BACKGROUND_SUMMARY,
@@ -24,6 +25,8 @@ import { getPosts } from "./writing";
 function projectSummary(project: Project) {
   return `- [${project.name}](${project.url}): ${project.state}. ${project.description}`;
 }
+
+const AGENT_SKILLS_LINE = `I also share the [skills I give my coding agents](${AGENT_SKILLS_URL}).`;
 
 function roleSummary(role: Role) {
   const when = role.period ? ` (${role.period})` : "";
@@ -81,6 +84,7 @@ export function llmsIndex() {
       ...EARLIER_PROJECTS.map(projectSummary),
       "## Doodles",
       ...DOODLES.map(projectSummary),
+      AGENT_SKILLS_LINE,
       "## Research",
       "These are exploratory projects seeking research conversations, not established services or products for sale.",
       ...researchLines(),
@@ -142,6 +146,7 @@ export function profileMarkdown() {
       ...EARLIER_PROJECTS.map(projectDetails),
       "## Doodles",
       ...DOODLES.map(projectDetails),
+      AGENT_SKILLS_LINE,
       "## Research",
       ...researchLines(),
       ...writingLines(),

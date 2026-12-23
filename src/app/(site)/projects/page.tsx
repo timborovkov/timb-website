@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProjectList } from "@/components/project-list";
 import {
+  AGENT_SKILLS_URL,
   CURRENT_PROJECTS,
   DOODLES,
   EARLIER_PROJECTS,
@@ -11,7 +12,7 @@ import {
 import { SITE_URL } from "@/lib/site";
 
 const description =
-  "Products, tools, and experiments Tim Borovkov has built, most of them open source: The Timeline, agent skills, AI Plan Index, a fine-tuned language model, and a few doodles.";
+  "Products, tools, and experiments Tim Borovkov has built, most of them open source: The Timeline, AI Plan Index, a fine-tuned language model, and a few doodles.";
 
 const GITHUB_URL = SOCIAL_LINKS.find((link) => link.label === "GitHub")!.href;
 
@@ -62,7 +63,11 @@ export default function ProjectsPage() {
           <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>{" "}
-          or lost to history.
+          or lost to history. I also share the{" "}
+          <a href={AGENT_SKILLS_URL} target="_blank" rel="noopener noreferrer">
+            skills I give my coding agents
+          </a>
+          .
         </p>
       </section>
     </>
