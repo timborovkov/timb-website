@@ -72,6 +72,9 @@ export const CURRENT_PROJECTS: Project[] = [
   },
 ];
 
+/** Not a project, so it gets a passing link on the projects page rather than an entry. */
+export const AGENT_SKILLS_URL = "https://github.com/timborovkov/tims-agent-skills";
+
 /** Models I trained, and the datasets and evaluations around them. Not products that use AI. */
 export const ML_PROJECTS: Project[] = [
   {

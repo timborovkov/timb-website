@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProjectList } from "@/components/project-list";
 import {
+  AGENT_SKILLS_URL,
   CURRENT_PROJECTS,
   DOODLES,
   EARLIER_PROJECTS,
@@ -14,7 +15,6 @@ const description =
   "Products, tools, and experiments Tim Borovkov has built, most of them open source: The Timeline, AI Plan Index, a fine-tuned language model, and a few doodles.";
 
 const GITHUB_URL = SOCIAL_LINKS.find((link) => link.label === "GitHub")!.href;
-const AGENT_SKILLS_URL = "https://github.com/timborovkov/tims-agent-skills";
 
 export const metadata: Metadata = {
   title: "Projects",
