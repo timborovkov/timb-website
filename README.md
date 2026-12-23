@@ -38,7 +38,6 @@ Set the same variable in the production deploy env (Railway service variables).
 - `/` introduces Tim and lists current projects, plus the latest articles once there are any.
 - `/projects` lists things he built, split into current projects, machine learning (models he trained, not products that use AI), earlier projects, and doodles (small one-offs). `/background` lists where he has worked, skills, education, and hackathons. Jobs and projects are kept apart on purpose.
 - `/writing` lists articles, each at `/writing/<slug>`, with an RSS feed at `/writing/feed.xml`.
-- `/workdelta` and `/lineguard` are standalone research pages with their own look. They are not linked from the site navigation or the projects list.
 
 All copy for the first three lives in `src/lib/constants.ts`. The pages are in `src/app/(site)/`, which shares one header and footer; styles are in `src/app/globals.css`.
 
@@ -60,10 +59,10 @@ Add `draft: true` to keep a file out of the build. The Writing link in the heade
 
 ## Search and AI-readable content
 
-- `/llms.txt` is a reading guide to the profile, background, projects, research, articles, and contact links.
-- `/index.md` is the Markdown version of the public profile. Both endpoints are generated at build time from the same content used on the site, in `src/lib/constants.ts`, `src/lib/research.ts`, and `content/writing/`.
+- `/llms.txt` is a reading guide to the profile, background, projects, articles, and contact links.
+- `/index.md` is the Markdown version of the public profile. Both endpoints are generated at build time from the same content used on the site, in `src/lib/constants.ts` and `content/writing/`.
 - The homepage advertises its Markdown alternate. Public pages link to `llms.txt` through a `Link` response header in `public/_headers` (copied into `out/` for Railway); `/index.md` also declares the homepage as canonical there.
-- `src/lib/structured-data.ts` defines the shared Person and WebSite identities and the homepage ProfilePage. Research pages refer to those identities without claiming to be established commercial services.
+- `src/lib/structured-data.ts` defines the shared Person and WebSite identities and the homepage ProfilePage.
 - `/robots.txt` permits crawling, and `/sitemap.xml` lists the canonical HTML pages and published articles.
 
 Keep project status and contributions accurate in the shared content. These files improve access and context; they do not guarantee rankings or citations in AI answers.
@@ -77,7 +76,7 @@ Railway static Websites do **not** support host-based redirects in `_redirects` 
    - Match: Host **is** `www.timb.dev`
    - Action: Redirect → host `timb.dev`, status `308`, preserve path and query
 
-Example: `https://www.timb.dev/workdelta?x=1` → `https://timb.dev/workdelta?x=1`
+Example: `https://www.timb.dev/projects?x=1` → `https://timb.dev/projects?x=1`
 
 ## Build
 

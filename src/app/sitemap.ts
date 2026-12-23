@@ -20,17 +20,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: post.date,
       priority: 0.7,
     })),
-    {
-      url: `${SITE_URL}/workdelta`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-      images: [`${SITE_URL}/workdelta/opengraph-image`],
-    },
-    {
-      url: `${SITE_URL}/lineguard`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-      images: [`${SITE_URL}/lineguard/opengraph-image`],
-    },
   ];
 }
