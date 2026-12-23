@@ -26,7 +26,7 @@ function projectSummary(project: Project) {
   return `- [${project.name}](${project.url}): ${project.state}. ${project.description}`;
 }
 
-const AGENT_SKILLS_LINE = `Tim also shares the [skills he gives his coding agents](${AGENT_SKILLS_URL}).`;
+const AGENT_SKILLS_LINE = `I also share the [skills I give my coding agents](${AGENT_SKILLS_URL}).`;
 
 function roleSummary(role: Role) {
   const when = role.period ? ` (${role.period})` : "";
