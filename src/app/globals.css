@@ -36,9 +36,6 @@
   --color-mark: var(--mark);
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-  /* The research pages bring their own faces. */
-  --font-display: var(--font-display);
-  --font-inter: var(--font-inter);
 }
 
 html {

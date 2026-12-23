@@ -13,12 +13,6 @@
 /writing/feed.xml
   Content-Type: application/rss+xml; charset=utf-8
 
-/workdelta
-  Link: </llms.txt>; rel="describedby"
-
-/lineguard
-  Link: </llms.txt>; rel="describedby"
-
 /index.md
   Content-Type: text/markdown; charset=utf-8
   Link: <https://timb.dev/>; rel="canonical", <https://timb.dev/llms.txt>; rel="describedby"
@@ -27,22 +21,4 @@
   Content-Type: text/plain; charset=utf-8
 
 /opengraph-image
-  Content-Type: image/png
-
-/workdelta/opengraph-image
-  Content-Type: image/png
-
-/workdelta/twitter-image
-  Content-Type: image/png
-
-/lineguard/opengraph-image
-  Content-Type: image/png
-
-/lineguard/twitter-image
-  Content-Type: image/png
-
-/lineguard/icon
-  Content-Type: image/png
-
-/lineguard/apple-icon
   Content-Type: image/png
