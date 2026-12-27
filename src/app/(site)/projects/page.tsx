@@ -12,7 +12,7 @@ import {
 import { SITE_URL } from "@/lib/site";
 
 const description =
-  "Products, tools, and experiments Tim Borovkov has built, most of them open source: The Timeline, AI Plan Index, a fine-tuned language model, and a few doodles.";
+  "Products, tools, and experiments Tim Borovkov has built, most of them open source: Nanocrew, The Timeline, AI Plan Index, a fine-tuned language model, and a few doodles.";
 
 const GITHUB_URL = SOCIAL_LINKS.find((link) => link.label === "GitHub")!.href;
 
