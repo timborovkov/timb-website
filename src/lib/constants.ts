@@ -44,6 +44,15 @@ export interface Project {
 
 export const CURRENT_PROJECTS: Project[] = [
   {
+    name: "Nanocrew",
+    url: "https://nano.timb.dev",
+    githubUrl: "https://github.com/timborovkov/nanocrew",
+    state: "Open source",
+    featured: true,
+    description:
+      "AI teammates that do real work for you, on a computer or server of your own. Each one has a job, a memory, and its own computer, and thinks with the AI model you choose.",
+  },
+  {
     name: "The Timeline",
     url: "https://thetimeline.cc",
     githubUrl: "https://github.com/timborovkov/the-timeline-ai",
