@@ -4,6 +4,8 @@ date: 2026-12-31
 summary: Compressing Gemma-4-12B from 23.83 GB to 3.43 GB in stock llama.cpp TQ1_0 ternary format, what broke, and how it compared against free 2-bit quantization.
 ---
 
+![Gemma-4-12B 23.83 GB to 3.43 GB ternary distillation cover](/writing/gemma-4-12b-ternary/cover.png)
+
 ## What I wanted to do
 
 I wanted a fast English personal assistant running locally in unmodified `llama.cpp` without eating all my RAM. The wishlist was simple: call local tools for reminders, notes, calendar entries, timers, and files, search instead of guessing live facts, delegate heavy coding work to a coding agent, and still hold a normal conversation.
