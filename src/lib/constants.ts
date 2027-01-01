@@ -270,6 +270,8 @@ export const HACKATHONS: Hackathon[] = [
     event: "Junction",
     city: "Helsinki",
     year: "2021",
+    project: "121Deals",
+    url: "https://121-deals.vercel.app",
   },
   {
     result: "Winner",
@@ -282,12 +284,16 @@ export const HACKATHONS: Hackathon[] = [
 ];
 
 export const SKILLS: { area: string; items: string }[] = [
-  { area: "Languages", items: "TypeScript, Go" },
+  { area: "Languages", items: "TypeScript, Go, Rust" },
   {
     area: "Product engineering",
     items: "Enterprise web apps, commerce platforms, integrations with existing business systems",
   },
   { area: "AI and data", items: "LLM applications, AI agents, data pipelines" },
+  {
+    area: "Machine learning",
+    items: "Fine-tuning, quantization-aware training, distillation, model evaluation, PyTorch",
+  },
   { area: "Infrastructure", items: "Self-hosted infrastructure" },
   { area: "Leadership", items: "Software architecture, engineering leadership" },
 ];

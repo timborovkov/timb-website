@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     "TypeScript",
     "Next.js",
     "Go",
+    "Rust",
   ],
   robots: {
     index: true,

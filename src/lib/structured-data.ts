@@ -27,9 +27,11 @@ export const siteJsonLd = {
       knowsAbout: [
         "TypeScript",
         "Go",
+        "Rust",
         "Software architecture",
         "Enterprise web applications",
         "AI agents",
+        "Machine learning",
         "Data pipelines",
         "Self-hosted infrastructure",
         "Startups",
