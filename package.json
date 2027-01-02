@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@next/third-parties": "16.5.3",
-    "marked": "^18.4.4",
+    "marked": "^18.4.5",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
