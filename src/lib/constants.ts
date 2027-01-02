@@ -279,7 +279,7 @@ export const HACKATHONS: Hackathon[] = [
     city: "Helsinki",
     year: "2016",
     project: "3ODEL",
-    url: "https://www.caverion.com/newsroom/releases/2016/3odels-innovative-3d-visualisation-tool-for-propertydata-wins-hack-the-office/",
+    url: "https://www.caverion.com/newsroom/releases/2016/3odels-innovative-3d-visualisation-tool-for-property-data-wins-hack-the-office/",
   },
 ];
 
